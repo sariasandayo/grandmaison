@@ -481,6 +481,22 @@
     .rb{box-shadow:-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
   }
   @media (prefers-reduced-motion: reduce){ .bd{animation:none} .btn,#recipeBtn,#menuBtn{transition:none} }
+
+  /* 定番を選ぶ札 */
+  .rhelp{margin-top:var(--s3)!important;gap:var(--s2)!important}
+  .rh-h{font-size:12px;font-weight:800;color:var(--sub)}
+  .rpick{display:flex;gap:var(--s2);align-items:stretch}
+  .rp-b{flex:1;min-width:0;text-align:left;font-family:inherit;border:0;background:var(--card);color:var(--ink);padding:var(--s2) var(--s3);cursor:pointer;display:flex;flex-direction:column;gap:2px;
+    box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line);transition:transform 150ms ease-out}
+  .rp-b:active{transform:scale(.98)}
+  .rp-n{font-size:13px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+  .rp-m{font-size:11.5px;color:var(--accent);font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+  .rpick.on .rp-b{background:#f6e8ea;box-shadow:0 -2px 0 0 var(--accent),0 2px 0 0 var(--accent),-2px 0 0 0 var(--accent),2px 0 0 0 var(--accent),inset 4px 0 0 0 var(--accent);cursor:default}
+  .rpick.on .rp-n::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--accent);
+    clip-path:polygon(0 50%,15% 35%,40% 60%,85% 10%,100% 25%,40% 90%)}
+  .rp-l{flex:none;width:40px;border:0;background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
+  .rp-l .pxi{width:20px;height:20px;margin:0}
 </style>
 </head>
 <body>
@@ -2360,7 +2376,20 @@ function updateRecipeMarks(){
   for (const c of COMBOS){ const u = matchByNames(c, inDrum); if (u){ drumCombos.push(c); u.forEach(p => p.rmark = true); } }
 }
 // 皿の中で成立する定番料理を探す（必要な食材が多いものを優先）
+// 皿ごとに、プレイヤーが選んだ定番（COMBOS の番号）。条件を満たしている間はそれを優先する
+let comboPick = {};
+function comboOk(c, items){
+  const used = new Set();
+  for (const alts of c.req){
+    const p = items.find(q => !used.has(q) && alts.includes(ing(q)[1]) && (!c.m || !c.m[ing(q)[1]] || c.m[ing(q)[1]].includes(q.method)));
+    if (!p) return null;
+    used.add(p);
+  }
+  return used;
+}
 function findCombo(items){
+  const pk = items.length ? comboPick[items[0].slot] : undefined;
+  if (pk !== undefined){ const u = comboOk(COMBOS[pk], items); if (u) return {c: COMBOS[pk], used: u, sc: 0}; }
   let best = null;
   for (const c of COMBOS){
     const used = new Set(); let ok = true;
@@ -2534,18 +2563,18 @@ let holdSeen = false; try { holdSeen = localStorage.getItem('gm_hold_seen') === 
 holdNote.hidden = holdSeen;
 document.getElementById('round').addEventListener('click', e => { if (e.target.closest('#guestMini')) showGuestIntro(false); });
 
-// この皿で作れる定番料理：成立中なら表示、調理法が足りなければワンタップで合わせるボタン
+// この皿で作れる定番料理：材料がそろっている定番を札で並べ、押した1つをこの皿の料理にする
 function recipeHelpHTML(items){
   const cur = findCombo(items);
   const list = COMBOS.map((c, i) => ({c, i, u: matchByNames(c, items)})).filter(x => x.u);
   if (!list.length) return '';
-  // 調理法の条件があるものはワンタップで合わせられる。条件のないものは、優先される定番があるときだけ「材料もそろっている」と表示
-  return `<div class="rhelp">` + list.slice(0, 4).map(({c, i}) => {
-    const link = `<button class="rlink" data-rlink="${i}">レシピを見る ›</button>`;
-    if (cur && cur.c === c) return `<div class="rrow"><div class="rok">✓ 定番「${comboTitle(c)}」になります</div>${link}</div>`;
-    const need = c.m ? Object.entries(c.m).filter(([n]) => items.some(p => ing(p)[1] === n)) : [];
-    if (need.length) return `<div class="rrow"><button class="rbtn" data-combo="${i}">「${comboTitle(c)}」に<wbr>する<wbr>（${need.map(([n, ms]) => `${n}を${actionOf(ms[0])}`).join('、')}）</button>${link}</div>`;
-    return `<div class="rrow"><div class="rsub">「${comboTitle(c)}」の<wbr>材料もある</div>${link}</div>`;
+  return `<div class="rhelp"><div class="rh-h">定番にする</div>` + list.map(({c, i}) => {
+    const on = cur && cur.c === c;
+    const need = !on && c.m ? Object.entries(c.m).filter(([n, ms]) => items.some(p => ing(p)[1] === n && !ms.includes(p.method))) : [];
+    return `<div class="rpick${on ? ' on' : ''}"><button class="rp-b" data-combo="${i}"${on ? ' aria-pressed="true"' : ''}>` +
+      `<span class="rp-n">${comboTitle(c)}</span>` +
+      (need.length ? `<span class="rp-m">${need.map(([n, ms]) => `${n}を${actionOf(ms[0])}`).join('、')}</span>` : '') +
+      `</button><button class="rp-l" data-rlink="${i}" aria-label="レシピを見る">${ICON.bookImg()}</button></div>`;
   }).join('') + `</div>`;
 }
 // 調理法を選ぶ欄（食材をタップすると開く）
@@ -2580,8 +2609,9 @@ panel.addEventListener('click', e => {
   if (rlk){ const c = COMBOS[+rlk.dataset.rlink]; openRecipes({tab: c.g, focus: c.n}); return; }
   const rb = t.closest('[data-combo]');
   if (rb && phase === 'cook'){
-    const c = COMBOS[+rb.dataset.combo], items = slotItems(curSlot), u = matchByNames(c, items);
-    if (u && c.m) u.forEach(p => { const ms = c.m[ing(p)[1]]; if (ms) p.method = ms[0]; });
+    const ci = +rb.dataset.combo, c = COMBOS[ci], items = slotItems(curSlot), u = matchByNames(c, items);
+    if (u && c.m) u.forEach(p => { const ms = c.m[ing(p)[1]]; if (ms && !ms.includes(p.method)) p.method = ms[0]; });
+    comboPick[curSlot] = ci;
     // ほかの定番が優先されてしまう場合は、その材料の調理法を外す必要はない（成立数が多い方が優先）
     editId = -1; renderPanel(); return;
   }
@@ -2604,7 +2634,7 @@ function startCook(){
 }
 
 function reset(){
-  curSlot = 0; curGrab = -1; results = SLOTS.map(() => []); gateOpen = false;
+  curSlot = 0; curGrab = -1; results = SLOTS.map(() => []); gateOpen = false; comboPick = {};
   phase = 'spin'; theta = 0; omega = 0; lastGi = -1; emptyTry = false;
   newRound(); buildPool(); updateRecipeMarks(); updateHold(); renderPanel();
   window.scrollTo({top:0, behavior:'smooth'});

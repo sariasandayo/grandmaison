@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="グランメゾン">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>ありあわせのグランメゾン</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
 <style>
   :root{
     --bg:#f6f1e9; --ink:#2d2a26; --sub:#7a7166; --line:#d9cfc1;
-    --accent:#b5452f; --accent-d:#8e3322; --card:#fffdf9;
+    --accent:var(--accent); --accent-d:#8e3322; --card:#fffdf9;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
@@ -28,7 +28,7 @@
   .wrap{max-width:460px;margin:0 auto;padding:14px 14px 40px}
   h1{font-size:17px;margin:2px 0 2px;letter-spacing:.04em}
   .hint{font-size:12px;color:var(--sub);margin:0 0 8px;line-height:1.6}
-  canvas{display:block;margin:0 auto;width:100%;touch-action:pan-y;border-radius:14px;background:#efe7db}
+  canvas{display:block;margin:0 auto;width:100%;touch-action:pan-y;border-radius:14px;background:transparent}
   .bar{display:flex;align-items:center;gap:10px;margin:12px 0 10px}
   .remain{font-size:13px;color:var(--sub);min-width:96px}
   .remain b{font-size:16px;color:var(--ink)}
@@ -38,12 +38,12 @@
     box-shadow:0 4px 0 var(--accent-d);transition:transform .05s, box-shadow .05s}
   #hold.on{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-d);background:#c9573f}
   #hold:disabled{background:#b9afa3;box-shadow:0 4px 0 #9a9086}
-  #status{font-size:13px;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#ece3d6;line-height:1.5}
+  #status{font-size:13px;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#dfe5e2;line-height:1.5}
   #status b{color:var(--accent)}
   .pend{background:var(--card);border:1.5px dashed var(--accent);border-radius:12px;padding:8px 10px;margin-bottom:10px}
   .pend h2,.slot h2{font-size:12px;margin:0 0 6px;color:var(--sub);font-weight:600;display:flex;justify-content:space-between;gap:6px}
   .chips{display:flex;flex-wrap:wrap;gap:5px;min-height:26px}
-  .chip{cursor:pointer;-webkit-tap-highlight-color:transparent;font-size:13px;background:#f3ece2;border:0;border-radius:999px;padding:4px 9px 4px 5px;white-space:nowrap;color:var(--ink);font-family:inherit;display:inline-flex;align-items:center;gap:3px}
+  .chip{cursor:pointer;-webkit-tap-highlight-color:transparent;font-size:13px;background:#eef1ef;border:0;border-radius:999px;padding:4px 9px 4px 5px;white-space:nowrap;color:var(--ink);font-family:inherit;display:inline-flex;align-items:center;gap:3px}
   .chip.t{outline:1.5px solid var(--accent)}
   .chip.sel{background:var(--accent);color:#fff}
   .chip.locked{opacity:.9}
@@ -59,21 +59,21 @@
   .slot.drop{border:1.5px solid var(--accent);background:#fff6f2;cursor:pointer}
   .slot h2 .warn{color:var(--accent)}
   .slot.cur{border:1.5px solid var(--ink);cursor:default}
-  .picker{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px;padding:8px;background:#f3ece2;border-radius:10px}
+  .picker{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px;padding:8px;background:#eef1ef;border-radius:10px}
   .pk-h{width:100%;font-size:11px;color:var(--sub);font-weight:700}
   .pk{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font-size:12.5px;font-family:inherit;color:var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
   .pk.on{border-color:var(--accent);background:#fff1ec;font-weight:700}
   .pk .role{white-space:nowrap;margin-left:0}
   .pkn{font-size:11px;color:var(--accent);font-weight:700}
-  .rhint{font-size:12.5px;background:#fff8e6;border:1px solid #ecd28a;border-radius:10px;padding:7px 10px;margin:0 0 8px;line-height:1.5}
+  .rhint{font-size:12.5px;background:#fbf6e4;border:1px solid #ecd28a;border-radius:10px;padding:7px 10px;margin:0 0 8px;line-height:1.5}
   .rhint .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e8b020;border:1px solid #7a5a10;margin-right:5px;vertical-align:middle}
   .rhelp{margin-top:8px;display:flex;flex-direction:column;gap:5px}
   .rsub{font-size:11.5px;color:var(--sub);padding:2px 4px}
   .rok{font-size:12.5px;font-weight:700;color:#3d7a3a;background:#eef7ec;border-radius:8px;padding:6px 9px}
-  .rbtn{text-align:left;border:1px solid #ecd28a;background:#fff8e6;border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:700;font-family:inherit;color:var(--ink);cursor:pointer}
+  .rbtn{text-align:left;border:1px solid #ecd28a;background:#fbf6e4;border-radius:8px;padding:7px 9px;font-size:12.5px;font-weight:700;font-family:inherit;color:var(--ink);cursor:pointer}
   .course{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:10px}
   .crow{display:contents;font-size:12px;color:#b3a99c}
-  .crow > span{padding:3px 0;font-size:12px;line-height:1.5;border-bottom:1px dotted #e8e0d2}
+  .crow > span{padding:3px 0;font-size:12px;line-height:1.5;border-bottom:1px dotted #e3e7e4}
   .crow .cn{font-weight:700;white-space:nowrap}
   .crow .cd{min-width:0}
   .crow.done{color:var(--ink)} .crow.now{color:var(--accent)}
@@ -112,13 +112,13 @@
   #round .g{font-size:14px;font-weight:700;margin-bottom:4px}
   #round .g b{color:var(--accent)}
   .guests{display:flex;gap:6px}
-  .guest{flex:1;min-width:0;background:#f6f0e6;padding:6px 4px 7px;line-height:1.3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+  .guest{flex:1;min-width:0;background:#eef1ef;padding:6px 4px 7px;line-height:1.3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
   .guest .f .pxface{width:32px;height:32px}
   .guest .n small{display:block;font-size:9.5px;color:var(--sub);white-space:nowrap;font-weight:500}
   .guest .n b{display:block;font-size:12px;white-space:nowrap;font-weight:800}
   .guest .t{color:var(--sub);font-size:9.5px;word-break:keep-all;overflow-wrap:anywhere;margin-top:1px}
   .mark{font-weight:700;color:var(--ink)}
-  .rev{display:flex;gap:8px;align-items:flex-start;background:#f6f0e6;border-radius:10px;padding:8px;margin:6px 0}
+  .rev{display:flex;gap:8px;align-items:flex-start;background:#eef1ef;border-radius:10px;padding:8px;margin:6px 0}
   .rev .f{font-size:24px;line-height:1}
   .rev .sc{margin-left:auto;font-size:20px;font-weight:800;white-space:nowrap}
   .final{font-size:15px;font-weight:700;text-align:center;margin:10px 0 4px}
@@ -138,7 +138,7 @@
   .rc-n{font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
   .rc-n .ok{font-size:11px;color:#3d7a3a;font-weight:700}
   .rc-r{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:5px;font-size:12px;align-items:center}
-  .rq{background:#f3ece2;border-radius:6px;padding:2px 6px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px}
+  .rq{background:#eef1ef;border-radius:6px;padding:2px 6px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px}
   .alt{white-space:nowrap;display:inline-flex;align-items:center;gap:2px}
   .rq img{width:18px;height:18px;image-rendering:pixelated}
   .rq .mm{font-size:10px;color:var(--accent);font-weight:700;margin-left:2px}
@@ -202,15 +202,15 @@
   .res-score{margin-top:6px;line-height:1}
   .res-score b{font-size:54px;font-weight:800;color:#f8d860;text-shadow:3px 3px 0 #2a0c12}
   .res-score .stars,.res-score .stars span{margin:0}
-  .res-h{font-size:13px;font-weight:800;color:#b5452f;margin:4px 2px 8px}
+  .res-h{font-size:13px;font-weight:800;color:var(--accent);margin:4px 2px 8px}
   .res-guests{display:flex;flex-direction:column;gap:10px;margin:0 2px 18px}
-  .rg{display:grid;grid-template-columns:40px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;background:#fffdf7;padding:8px 10px;
+  .rg{display:grid;grid-template-columns:40px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;background:#fdfdfb;padding:8px 10px;
     box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
   .rg .pxface{grid-row:1 / span 2;width:40px;height:40px}
   .rg-n{font-size:12px;font-weight:700;color:var(--sub)}
   .rg-sc{grid-row:1 / span 2;grid-column:3;font-size:22px;font-weight:800;min-width:2em;text-align:right}
   .rg-t{font-size:13.5px;line-height:1.6}
-  .rd{display:grid;grid-template-columns:64px 1fr;column-gap:12px;background:#fffdf7;padding:10px;margin:0 2px 12px;
+  .rd{display:grid;grid-template-columns:64px 1fr;column-gap:12px;background:#fdfdfb;padding:10px;margin:0 2px 12px;
     box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
   .rd canvas{width:64px;height:64px;image-rendering:pixelated;background:none;border-radius:0}
   .rd-slot{font-size:11.5px;color:var(--sub)}
@@ -218,15 +218,15 @@
   .rd-name{font-size:14px;font-weight:700;line-height:1.45;margin:2px 0 6px}
   .rd-name.none{color:var(--accent)}
   .bars{display:grid;grid-template-columns:auto 1fr 1.7em auto 1fr 1.7em;gap:4px 6px;align-items:center;font-size:11px;line-height:1.3;color:var(--sub)}
-  .rbar{height:7px;background:#ece4d6;box-shadow:inset 0 0 0 1px #d8ccb8}
+  .rbar{height:7px;background:#e3e7e4;box-shadow:inset 0 0 0 1px #d8ccb8}
   .rbar i{display:block;height:100%;background:#7aa060}
   .rbar i.mid{background:#e0a838}
   .rbar i.low{background:#c8584a}
   .bars .v{text-align:right;color:var(--ink);font-weight:700}
   .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-  .tags span{font-size:10.5px;padding:1px 6px;background:#f4ecdc;box-shadow:0 0 0 1px #d8ccb8}
+  .tags span{font-size:10.5px;padding:1px 6px;background:#eef1ef;box-shadow:0 0 0 1px #d8ccb8}
   .tags span.good{background:#e8f2dc;box-shadow:0 0 0 1px #a8c890}
-  .res-flow{background:#fffdf7;padding:10px 12px;margin:4px 2px 18px;font-size:12px;
+  .res-flow{background:#fdfdfb;padding:10px 12px;margin:4px 2px 18px;font-size:12px;
     box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
   .res-flow .bars{grid-template-columns:auto 1fr 1.7em}
   .res-flow .tg{margin-top:6px;color:var(--sub)}
@@ -246,7 +246,7 @@
   .rb-search input{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;padding:9px 34px 9px 12px;border:0;background:#fff;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;
     box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink)}
   .rb-search input::-webkit-search-cancel-button{display:none}
-  .rb-search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#e8e0d2;color:var(--ink);width:24px;height:24px;font-size:15px;line-height:1;cursor:pointer;font-family:inherit}
+  .rb-search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#e3e7e4;color:var(--ink);width:24px;height:24px;font-size:15px;line-height:1;cursor:pointer;font-family:inherit}
   .rb-tabs{gap:5px!important;margin:4px 2px 8px!important}
   .rb-tab{padding:6px 2px!important;font-size:12px!important;font-weight:700;border:0!important;
     box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
@@ -275,7 +275,7 @@
   .rrow{display:flex;flex-direction:column;align-items:stretch}
   .rlink{align-self:flex-end;font-family:inherit;font-size:10.5px;font-weight:500;border:0;background:none;color:var(--sub);padding:2px 2px 4px;cursor:pointer;
     text-decoration:underline dotted;text-underline-offset:3px}
-  .rfind{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:10px;font-family:inherit;font-size:12px;font-weight:700;border:0;background:#fffdf7;color:#5a1e2a;padding:8px;cursor:pointer;
+  .rfind{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:10px;font-family:inherit;font-size:12px;font-weight:700;border:0;background:#fdfdfb;color:#5a1e2a;padding:8px;cursor:pointer;
     box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
   .rfind .pxi{width:18px;height:18px}
   /* ===== 1画面に収めるレイアウト ===== */
@@ -294,23 +294,23 @@
   .intro{cursor:pointer;min-height:100vh;min-height:100dvh}
   .intro-go{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);font-weight:700;margin:4px 0 8px}
   .intro-bar{width:70%;height:8px;background:#e6dccb;box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
-  .intro-bar i{display:block;height:100%;width:0;background:#b5452f}
+  .intro-bar i{display:block;height:100%;width:0;background:var(--accent)}
   .intro-bar.run i{animation:introBar 5.2s linear forwards}
   @keyframes introBar{to{width:100%}}
   .hold-note{margin:-4px 0 8px!important;line-height:1.5}
   .bar{margin:8px 0 8px!important}
   #guestBox{margin-top:16px}
-  .gb-h{font-size:13px;font-weight:800;color:#b5452f;margin:0 2px 8px}
+  .gb-h{font-size:13px;font-weight:800;color:var(--accent);margin:0 2px 8px}
   .intro .res-head{margin-bottom:14px}
   .intro-list{display:flex;flex-direction:column;gap:10px;margin:0 2px 18px}
-  .ig{display:grid;grid-template-columns:48px 1fr;column-gap:12px;align-items:center;background:#fffdf7;padding:10px 12px;
+  .ig{display:grid;grid-template-columns:48px 1fr;column-gap:12px;align-items:center;background:#fdfdfb;padding:10px 12px;
     box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
   .ig .pxface.big{width:48px;height:48px}
   .ig-n{font-size:16px;font-weight:800}
   .ig-n small{display:block;font-size:11px;color:var(--sub);font-weight:500}
   .ig-t{font-size:12.5px;color:var(--sub);margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
   .ig-f{font-size:12px;margin-top:5px;padding-top:5px;border-top:1px dotted var(--line)}
-  .ig-f b{color:#b5452f}
+  .ig-f b{color:var(--accent)}
   /* ===== タイトル画面 ===== */
   #title{position:fixed;inset:0;z-index:40;overflow-y:auto;-webkit-overflow-scrolling:touch;
     background-color:#f3ead8;
@@ -321,19 +321,182 @@
   .tt{max-width:460px;margin:0 auto;padding:22px 16px 40px;display:flex;flex-direction:column;align-items:center}
   #logo{width:100%;max-width:448px;height:auto;background:none;border-radius:0;image-rendering:pixelated;image-rendering:crisp-edges;margin:4px 0 6px}
   .tt-lead{font-size:14px;color:#5a1e2a;margin:0 0 14px;text-align:center}
-  .tt-card{background:#fffdf7;padding:12px 14px;margin:0 4px 18px;font-size:13.5px;line-height:1.85;width:calc(100% - 8px);
+  .tt-card{background:#fdfdfb;padding:12px 14px;margin:0 4px 18px;font-size:13.5px;line-height:1.85;width:calc(100% - 8px);
     box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),6px 6px 0 0 rgba(43,29,26,.25)}
-  .tt-card h3{font-size:14px;font-weight:800;margin:0 0 6px;color:#b5452f}
+  .tt-card h3{font-size:14px;font-weight:800;margin:0 0 6px;color:var(--accent)}
   .tt-card p{margin:0 0 8px}
   .tt-card ol{margin:0;padding-left:1.4em}
   .tt-card li{margin-bottom:2px}
-  .tt-card em{font-style:normal;color:#b5452f}
+  .tt-card em{font-style:normal;color:var(--accent)}
   .tt-btns{display:flex;flex-direction:column;gap:14px;width:calc(100% - 16px)}
-  #startBtn{height:58px;font-size:20px;background:#b5452f;color:#fff8ec}
+  #startBtn{height:58px;font-size:20px;background:var(--accent);color:#fff8ec}
   #startBtn{box-shadow:0 -3px 0 0 #3a1810,0 3px 0 0 #3a1810,-3px 0 0 0 #3a1810,3px 0 0 0 #3a1810,inset 0 -5px 0 0 #8e3322}
   #startBtn:active{transform:translateY(2px)}
   #recipes{z-index:50}
   .tt-foot{font-size:11px;color:var(--sub);margin-top:18px;text-align:center}
+
+  /* ===== 手直し 2026-12：厨房の素材で色を決める =====
+     タイル（地）・伝票の紙（読む面）・ワインレッドと真鍮（主なボタン・強調）・木（ほかのボタン）・ステンレス（伝票の棒） */
+  :root{
+    --bg:#e4e8e5; --tile-line:#d2d8d4; --ink:#2b1d1a; --sub:#58504a; --line:#c4cbc7; --card:#fdfdfb;
+    --accent:#8a2a3a; --accent-d:#5a1e2a; --brass:#e8b84a; --brass-d:#a87a20;
+    --wood:#9a6a3e; --wood-d:#6e4a2a; --wood-l:#b8875a; --steel:#aeb6bd; --steel-d:#6f7880;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  }
+  html,body{background-color:var(--bg);
+    background-image:linear-gradient(var(--tile-line) 1px,transparent 1px),linear-gradient(90deg,var(--tile-line) 1px,transparent 1px);
+    background-size:32px 32px}
+  canvas#cv{background:transparent}
+  /* 主なボタン：ワインレッドに真鍮の縁 */
+  .btn,#hold,#startBtn{background:var(--accent);color:#fbf3dc;letter-spacing:.06em;
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset 0 0 0 2px var(--brass-d),inset 0 -5px 0 0 var(--accent-d)!important}
+  #hold.on{background:#7a2232;transform:translateY(2px);box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset 0 0 0 2px var(--brass-d),inset 0 3px 0 0 var(--accent-d)!important}
+  #hold:disabled,.btn:disabled{background:#a59d97;color:#f4f1ee;box-shadow:0 -3px 0 0 #6a6056,0 3px 0 0 #6a6056,-3px 0 0 0 #6a6056,3px 0 0 0 #6a6056,inset 0 -5px 0 0 #8a8079!important}
+  /* ほかのボタン：木の板 */
+  .btn.ghost,#recipeBtn,#menuBtn,.rb-close{background:var(--wood);color:#fbf3dc;
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset 0 2px 0 0 var(--wood-l),inset 0 -4px 0 0 var(--wood-d)!important}
+  #recipeBtn,#menuBtn,.rb-close{box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink),inset 0 2px 0 0 var(--wood-l),inset 0 -3px 0 0 var(--wood-d)!important}
+  .btn,#recipeBtn,#menuBtn,.rb-close,.rb-tab,.rb-mine,.rb-sort,.bd-x{transition:transform 150ms ease-out}
+  .btn:not(:disabled):active,#recipeBtn:active,#menuBtn:active,.rb-close:active,.bd-x:active{transform:scale(.96)}
+  #startBtn:active{transform:scale(.96)}
+  button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+  /* 上の帯：題名・レシピ帳・≡（幅320pxでも1行） */
+  .titlebar{flex-wrap:nowrap}
+  h1.logo-s{white-space:nowrap;font-size:clamp(13px,4.1vw,17px);min-width:0}
+  .tb-r{display:flex;gap:var(--s2);align-items:center;flex:none}
+  @media (max-width:359px){ #recipeBtn .pxi{display:none} h1.logo-s{font-size:13px;letter-spacing:0} .rb-tab{font-size:11px!important;letter-spacing:0} }
+  .rb-tab{white-space:nowrap}
+  #recipeBtn{white-space:nowrap;padding:6px 10px;font-size:12px}
+  #menuBtn{width:34px;height:32px;border:0;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer}
+  #menuBtn i{display:block;width:14px;height:2px;background:#fbf3dc}
+  /* 6 伝票：ステンレスの棒に挟んだオーダー票 */
+  #round{position:relative;background:var(--card)!important;margin:18px 6px 14px!important;padding:12px 6px 14px!important;
+    box-shadow:0 -1px 0 0 var(--line),-1px 0 0 0 var(--line),1px 0 0 0 var(--line),3px 4px 0 0 rgba(43,29,26,.12)!important;transform:rotate(-.6deg)}
+  #round::before{content:"";position:absolute;left:-14px;right:-14px;top:-10px;height:8px;
+    background:linear-gradient(#e8edf0,var(--steel) 45%,var(--steel-d));box-shadow:0 0 0 2px var(--ink);transform:rotate(.6deg)}
+  #round::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
+    background:linear-gradient(135deg,var(--card) 3px,transparent 0) 0 0/8px 6px repeat-x,linear-gradient(225deg,var(--card) 3px,transparent 0) 0 0/8px 6px repeat-x}
+  #round small,.gmini small{color:var(--sub);font-weight:700}
+  #round .rdi b{color:var(--accent)}
+  #round .rdi + .rdi,.gmini{border-left:1px dashed var(--line)}
+  /* 調理の板 */
+  #status{background:transparent!important;padding:0 2px!important;font-size:14px;font-weight:700}
+  #status b{color:var(--accent)}
+  .rsub{color:var(--sub)}
+  .rok{color:#2f6a2c;background:#e6f1e3}
+  .course{border-top:2px dashed var(--line)}
+  .crow{color:#7c7570}
+  .crow.now{color:var(--accent)}
+  .hold-note{color:var(--sub)}
+  .pk.on{background:#f6e8ea}
+  .slot.drop{background:#f6e8ea}
+  /* 1 タイトル：遊び方のメモ */
+  #title{background-color:var(--bg)!important;
+    background-image:linear-gradient(var(--tile-line) 1px,transparent 1px),linear-gradient(90deg,var(--tile-line) 1px,transparent 1px)!important;
+    background-size:32px 32px!important;background-position:0 0!important}
+  .tt-card{line-height:1.7;padding:var(--s4) var(--s4) var(--s3);transform:rotate(.5deg)}
+  .tt-card h3{color:var(--accent);font-size:15px;margin:0 0 var(--s2)}
+  .tt-card ol{padding-left:1.3em}
+  .tt-card li{margin-bottom:var(--s1);word-break:keep-all;overflow-wrap:anywhere}
+  .tt-card li::marker{color:var(--accent);font-weight:800}
+  /* 4 予約台帳 */
+  .ledger{background:var(--card);margin:var(--s2) 2px var(--s4);padding:0 0 var(--s2);
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),6px 6px 0 0 rgba(43,29,26,.2)}
+  .lg-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);background:var(--accent-d);color:#fbf3dc;box-shadow:inset 0 -3px 0 0 var(--brass-d)}
+  .lg-h b{font-size:16px;color:var(--brass);letter-spacing:.08em}
+  .lg-h span{font-size:13px;display:flex;align-items:center;white-space:nowrap}
+  .lg-h .pxi{width:20px;height:20px;margin:0 2px}
+  .lg-row{display:grid;grid-template-columns:48px 1fr;column-gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);border-bottom:1px solid #d6dde4}
+  .lg-row:last-child{border-bottom:0}
+  .lg-row .pxface.big{width:48px;height:48px}
+  .lg-n{font-size:16px;font-weight:800}
+  .lg-n small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+  .lg-like{font-size:13px;color:var(--accent);font-weight:700;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+  .intro-bar{height:4px;width:50%;box-shadow:none;background:#cfd6d2}
+  .intro-bar i{background:var(--accent)}
+  .intro-go{color:var(--sub)}
+  /* 皿を出す画面 */
+  .bubble .bn{color:var(--sub)}
+  .sv-head{color:var(--sub)}
+  /* 3 本日の評価：数字を出さず、星と表情で */
+  .res-head{background:var(--accent-d)}
+  .res-score{margin-top:var(--s2)}
+  .res-h{color:var(--accent-d)!important;font-size:14px!important}
+  .rg{grid-template-columns:40px 1fr auto}
+  .rg-sc{justify-content:center}
+  .rd-faces{display:flex;gap:var(--s2);margin:2px 0 var(--s1)}
+  .rd-faces .pxface.sm{width:32px;height:32px}
+  .rd-slot b{color:var(--accent-d)}
+  .tags span{background:#eef1ef;box-shadow:0 0 0 1px var(--line)}
+  .res-flow{text-align:center;font-size:14px}
+  .res-flow b{color:var(--accent-d)}
+  .res-flow .tg{font-size:12px}
+  /* 7 ≡ の板 */
+  #board{position:fixed;inset:0;z-index:65;background:rgba(43,29,26,.55);display:flex;align-items:center;justify-content:center;padding:var(--s4)}
+  #board[hidden]{display:none}
+  .bd{width:min(320px,100%);background:var(--card);padding:var(--s5) var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s4);text-align:center;
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),6px 6px 0 0 rgba(0,0,0,.3);animation:bdIn .2s cubic-bezier(.2,0,0,1)}
+  .bd .btn{margin:0}
+  .bd-q{margin:0;font-size:16px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+  .bd-s{margin:-8px 0 0;font-size:13px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+  .bd-x{align-self:center;border:0;background:none;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);padding:var(--s2) var(--s4);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  @keyframes bdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* 9 レシピ帳：木の机に開いた手帳 */
+  #recipes{background:#6e4a2a!important;
+    background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 37px)!important}
+  .rb{background:var(--card);min-height:100%;padding-left:22px!important;position:relative;
+    background-image:linear-gradient(90deg,transparent 12px,#e8b0b8 12px,#e8b0b8 13px,transparent 13px)}
+  .rb-head{background:var(--card)!important;box-shadow:0 2px 0 0 var(--line)!important}
+  .rb-top{gap:var(--s3)}
+  .rb-top h2{white-space:nowrap}
+  .rb-count{margin:0 0 0 auto!important;font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap}
+  .rb-search input{box-shadow:0 2px 0 0 var(--ink)!important;background:transparent!important;padding-left:2px!important}
+  .rb-search button{background:transparent}
+  .rb-tabs{gap:2px!important;align-items:flex-end;border-bottom:2px solid var(--ink);margin:4px 0 8px!important}
+  .rb-tab{background:#e3e7e4!important;color:var(--sub)!important;box-shadow:0 -2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink)!important;padding:5px 2px 4px!important}
+  .rb-tab.on{background:var(--card)!important;color:var(--ink)!important;padding-bottom:8px!important;margin-bottom:-2px}
+  .rb-opts{flex-wrap:nowrap}
+  .rb-mine{white-space:nowrap}
+  .rb-sort{margin-left:auto;flex:none;font-family:inherit;font-size:12px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:6px 4px;cursor:pointer;white-space:nowrap;
+    text-decoration:underline dashed;text-underline-offset:4px}
+  .rb-sort:disabled{opacity:.45}
+  .rb-sec{color:var(--accent-d)!important;border-bottom-color:var(--brass)!important}
+  .rc{background:transparent!important;box-shadow:none!important;border-bottom:1px dashed var(--line)!important;padding:8px 2px 10px!important;margin:0!important}
+  .rc.found{background:transparent!important}
+  .rc.focus{background:#f6e8ea!important}
+  .rc-n .ok{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid var(--accent);border-radius:50%;color:var(--accent);font-size:12px;font-weight:800;transform:rotate(-12deg)}
+  .rq{background:#eef1ef}
+  .rc-g{background:var(--accent-d)}
+  /* 10 広い画面：中央の卓＋左右の食材棚 */
+  .pantry{display:none}
+  @media (min-width:760px){
+    .pantry{display:block;position:fixed;top:0;bottom:0;width:calc(50vw - 250px);pointer-events:none;z-index:0;overflow:hidden}
+    .pantry.l{left:0}.pantry.r{right:0}
+    .shelf{position:absolute;left:24px;right:24px;height:12px;background:var(--wood);box-shadow:0 -2px 0 0 var(--wood-l) inset,0 3px 0 0 var(--wood-d),0 0 0 2px var(--ink),0 14px 18px rgba(43,29,26,.18)}
+    .shelf img{position:absolute;bottom:14px;width:48px;height:48px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(43,29,26,.25))}
+    .wrap{position:relative;z-index:1;background:rgba(228,232,229,.92);min-height:100vh;box-shadow:-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),0 0 0 9999px transparent}
+    #title .tt{position:relative;z-index:1}
+    #serve{background:rgba(43,29,26,.55)!important}
+    .sv{background:var(--bg);min-height:100%;box-shadow:-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
+    .rb{box-shadow:-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
+  }
+  @media (prefers-reduced-motion: reduce){ .bd{animation:none} .btn,#recipeBtn,#menuBtn{transition:none} }
+
+  /* 定番を選ぶ札 */
+  .rhelp{margin-top:var(--s3)!important;gap:var(--s2)!important}
+  .rh-h{font-size:12px;font-weight:800;color:var(--sub)}
+  .rpick{display:flex;gap:var(--s2);align-items:stretch}
+  .rp-b{flex:1;min-width:0;text-align:left;font-family:inherit;border:0;background:var(--card);color:var(--ink);padding:var(--s2) var(--s3);cursor:pointer;display:flex;flex-direction:column;gap:2px;
+    box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line);transition:transform 150ms ease-out}
+  .rp-b:active{transform:scale(.98)}
+  .rp-n{font-size:13px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+  .rp-m{font-size:11.5px;color:var(--accent);font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+  .rpick.on .rp-b{background:#f6e8ea;box-shadow:0 -2px 0 0 var(--accent),0 2px 0 0 var(--accent),-2px 0 0 0 var(--accent),2px 0 0 0 var(--accent),inset 4px 0 0 0 var(--accent);cursor:default}
+  .rpick.on .rp-n::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--accent);
+    clip-path:polygon(0 50%,15% 35%,40% 60%,85% 10%,100% 25%,40% 90%)}
+  .rp-l{flex:none;width:40px;border:0;background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
+  .rp-l .pxi{width:20px;height:20px;margin:0}
 </style>
 </head>
 <body>
@@ -341,14 +504,11 @@
   <div class="tt">
     <canvas id="logo" width="272" height="152"></canvas>
     <div class="tt-card">
-      <h3>■ 本日の営業について</h3>
-      <p>バイト初日、<wbr>高級レストラン<wbr><span style="white-space:nowrap">ワンオペ！？</span><wbr>もう<wbr>ありあわせで<wbr>作るしかない！</p>
-      <h3>■ あそびかた</h3>
+      <h3>あそびかた</h3>
       <ol>
-        <li>欲しい食材が排出口に<wbr>近づいたら、<wbr>ボタンを長押し。<wbr>押している間だけ<wbr>排出口が開きます。<wbr><em>余計なものも<wbr>一緒に<wbr>出てきます。</em></li>
-        <li>出てきた食材は、<wbr>全部その皿に<wbr>使います。<wbr>フードロス反対！</li>
-        <li>食材ごとに<wbr>調理法を選ぶと、<wbr>どんな組み合わせでも<wbr>料理になります。<wbr>定番の組み合わせなら、<wbr>名のある一皿に。</li>
-        <li>3人のお客さまが<wbr>皿ごとに味わい、<wbr>最後に<wbr>コース全体を<wbr>採点します。</li>
+        <li>ボタンを<wbr>押している間だけ、<wbr>食材が出てくる</li>
+        <li>出た食材は<wbr>全部使って、<wbr>調理法を選ぶ</li>
+        <li>5皿出して、<wbr>お客さまの<wbr>評価をもらう</li>
       </ol>
     </div>
     <div class="tt-btns">
@@ -358,21 +518,20 @@
   </div>
 </div>
 <div class="wrap">
-  <div class="titlebar"><h1 class="logo-s">ありあわせのグランメゾン</h1><button id="recipeBtn">レシピ帳</button></div>
+  <div class="titlebar"><h1 class="logo-s">ありあわせのグランメゾン</h1><div class="tb-r"><button id="recipeBtn">レシピ帳</button><button id="menuBtn" aria-label="メニュー"><i></i><i></i><i></i></button></div></div>
   <div id="round"></div>
   <canvas id="cv"></canvas>
   <div class="bar">
     <div class="remain" id="remain"></div>
     <button id="hold">食材を開放！</button>
   </div>
-  <p class="hold-note">押している間だけ、<wbr>食材が出ます。<wbr>1度離すと<wbr>終了です。<wbr>食材をタップすると<wbr>狙いの印を<wbr>付けられます。</p>
+  <p class="hold-note" id="holdNote" hidden>押している間だけ、<wbr>食材が出ます。<wbr>1度離すと<wbr>終了です。<wbr>食材をタップすると<wbr>狙いの印を<wbr>付けられます。</p>
   <div id="panel"></div>
   <div id="summary"></div>
-  <div id="guestBox"></div>
-  <div class="backbox"><button class="btn ghost" id="toTitle">タイトルへ戻る</button><p>※進行は保存されません。タイトルへ戻ると、今回の営業は最初からになります。</p></div>
 </div>
 <div id="serve"></div>
 <div id="recipes"></div>
+<div id="board" hidden></div>
 <script>// ========== ドット絵 ==========
 const PX = (() => {
 const D = {"S":{"round":["................","......G..G......",".....GgGGgG.....","....kkGggGkk....","...k111GG111k...","..k11h1111111k..","..k1hh1111111k..",".k11h111111111k.",".k111111111111k.",".k111111111112k.",".k111111111122k.","..k1111111122k..","..k2111111222k..","...k22222222k...","....kkkkkkkk....","................"],"apple":["................",".......B..gg....",".......B.gGg....","....kkkBkkGk....","...k11kBk111k...","..k1h11111111k..","..khh11111111k..",".k1h1111111111k.",".k111111111111k.",".k111111111112k.",".k111111111122k.","..k1111111122k..","..k2111111222k..","...k221k12222k..","....kkk.kkkkk...","................"],"plain":["................","................",".......gg.......","....kkkggkkk....","...k11111111k...","..k1hh1111111k..","..k1h11111111k..",".k111111111111k.",".k111111111111k.",".k111111111112k.",".k111111111122k.","..k1111111122k..","..k2111111222k..","...k22222222k...","....kkkkkkkk....","................"],"root":["...........G.G..","..........GgGg..","...........gG...",".........kkGk...","........k111k...",".......k1112k...","......k11112k...",".....k1112k.....","....k1112k......","....k1111k......","...k12111k......","...k1121k.......","..k111k.........","..k11k..........","..k1k...........","...k............"],"long":["........GG......",".......GgGG.....","......GGgGGk....",".....k11GG1k....","....k11122k.....","...k11h1122k....","...k1h111112k...","..k11111111k....","..k111111112k...","..k111111112k...","..k1111111122k..","...k11111222k...","...k21112222k...","....k222222k....",".....kkkkkk.....","................"],"cucumber":["................","............Gk..","...........kGGk.","..........k111k.",".........k1h12k.","........k1h112k.",".......k1h112k..","......k14112k...",".....k11412k....","....k11142k.....","...k11412k......","..k11112k.......",".k11122k........",".k2122k.........","..kkkk..........","................"],"citrus":["................","................","................",".....kkkkkk.....","....k111111k.GG.","...k1hh11111kgG.","..k1h11111112kG.",".k111111111112k.","k11111111111122k",".k111111111122k.","..k1111111122k..","...k21111122k...","....k222222k....",".....kkkkkk.....","................","................"],"berry":["................",".....G.GG.G.....","......GgggG.....","....kkGGgGGkk...","...k111GGG111k..","..k1114111411k..","..k1h11111111k..","..k1141114112k..","...k11111111k...","...k11141112k...","....k111112k....","....k211422k....",".....k2222k.....","......k22k......",".......kk.......","................"],"cluster":[".......B........",".......Bgg......","......kBkGg.....","....kk1k1kk.....","...k1h1k1h1k....","...k111k111kk...","..kk1kkk1kk1hk..",".k1h1k1h1k1112k.",".k111k1112kkkk..","..kkk1kk1kk1k...","....k1h1k1h1k...","....k1112k112k..",".....kkk1kkkk...",".......k12k.....","........kk......","................"],"cherry":["..........gg....",".........gGg....","........Bkk.....",".......B..B.....","......B....B....",".....B......B...","....B.......B...","..kkBkk...kkBkk.",".k11111k.k11111k",".k1h111k.k1h111k",".kh1111k.kh1111k",".k11112k.k11112k",".k11122k.k11122k","..kk22k...kk22k.","....kk......kk..","................"],"smallround":["................","................","................","................","......kkkk......",".....k1111k.....","....k1hh111k....","....k1h1111k....","....k111112k....","....k111122k....",".....k1122k.....","......kkkk......","................","................","................","................"],"melon":["................",".......kBk......","....kkkkBkkkk...","...k141414141k..","..k14h4141414k..",".k1h4141414141k.",".k414141414142k.",".k141414141412k.",".k414141414142k.",".k141414141422k.","..k4141414142k..","..k2414141422k..","...kk222222kk...",".....kkkkkk.....","................","................"],"watermelon":["................","................","................","................","k..............k","kk............kk","kh3333333333332k","k3x33x33x33x333k",".k33333333x333k.",".k3x33x3333333k.","..k333333x333k..","..kwwwwwwwwwwk..","...k11111111k...","....kk2222kk....","......kkkk......","................"],"pineapple":["......g..g......",".....gGggGg.....","......GggG......",".....gGggGg.....",".....kkGGkk.....","....k141414k....","...k14h41414k...","...k41414142k...","...k14141412k...","...k41414142k...","...k14141412k...","...k41414142k...","...k14141422k...","....k414122k....",".....kkkkkk.....","................"],"banana":["................","............kk..","...........kBk..","...........k1k..","..........k11k..","..........k11k..",".........k112k..","........k1112k..",".......k1h12k...",".....kk1h112k...","..kkk11h1112k...",".k11hh11112k....","k211111122k.....",".k2222222kk.....","..kkkkkkk.......","................"],"pear":["........B.......","........Bgg.....",".......kBkG.....","......k111k.....","......k1h1k.....",".....k1h112k....",".....k11112k....","....k1h11112k...","...k1h1111112k..","...k111111112k..","...k111111122k..","...k111111122k..","....k1111122k...",".....k22222k....","......kkkkk.....","................"],"tuber":["................","................","................",".....kkkkkkk....","...kk1111111kk..","..k1h11141111k..",".k1h1111111112k.",".k111411111112k.",".k111111114122k.",".k211111111122k.","..k2211111222k..","...kk2222222k...",".....kkkkkkk....","................","................","................"],"bulb":[".......gG.......",".......Gg.......","......kGGk......","......k11k......",".....k1111k.....","....k1h1111k....","...k1h141112k...","..k1h11411112k..","..k1111411112k..","..k1111411122k..","..k2111411222k..","...k22241222k...","....kk2222kk....","......kkkk......",".......BB.......","................"],"corn":["................",".........kk.....","........k44k....",".......k4h44k...","......k4h444k...",".....k444444k...","....k4444444k...","...kg444444kG...","..kgG44444kGG...","..kgGG444kGGk...","...kgGG4kGGk....","....kgGGGGk.....",".....kgGGk......","......kkk.......","................","................"],"floret":["................","....kkk.kkk.....","...k111k111k....","..k1h1111111kk..","..k11111h1111k..",".k11h1111111112k",".k111111111112k.","..kk11121112kk..","....kkgkggkk....","......kggk......","......kggk......",".....kgggGk.....",".....kgggGk.....","......kkkk......","................","................"],"leafy":["................","......kk.kk.....",".....k11k11k....","....k1h11111k...","....k1h1g111k...","....k11g1111k...","....k11g1112k...",".....k1g112k....",".....kwgww2k....",".....kwgwwWk....",".....kwgwwWk....","......kwwWk.....","......kwWWk.....",".......kkk......","................","................"],"pepper":[".......GG.......","......kGGk......","....kk1GG1kk....","...k11h11111k...","..k1h11111121k..","..k1h11111121k..","..k1111111121k..","..k1111111121k..","..k1111111122k..","..k2111121122k..","...k21112222k...","....k222k22k....",".....kkk.kk.....","................","................","................"],"chili":["................",".............G..","............Gg..","...........kGk..","..........k11k..",".........k1h1k..","........k1h12k..",".......k1h12k...","......k1112k....",".....k1112k.....","....k1122k......","...k1122k.......","..k122k.........","..k2kk..........","...k............","................"],"pod":["................","................",".............Gg.","............kGk.","...........k11k.","..kkkkkkkkk1h12k",".k141414141112k.",".k111111111122k.","..k22222222222k.","...kkkkkkkkkkk..","................","................","................","................","................","................"],"pumpkin":["................",".......BB.......","......kBBk......","...kkk1kk1kkk...","..k11k1hk11h1k..",".k1h1k11k1111k..",".k1h1k11k11112k.",".k111k11k11112k.",".k111k11k11122k.",".k211k11k11122k.","..k21k21k1222k..","...kkk22k22kk...",".....kkkkkk.....","................","................","................"],"bamboo":[".......k........","......kgk.......","......kgk.......",".....kgGgk......",".....k1g1k......","....k1h1g1k.....","....k1h11g1k....","...k11h1g112k...","...k1h1g11112k..","..k11h11g11112k.","..k111111111122k","..k44444444444k.","...kkkkkkkkkkk..","................","................","................"],"sprout":["................","..gG..gG..gG....",".gGGggGGggGGg...","..gg.wgg.wgg....","...w..w..w......","...w.w..w.......","....ww.w.w......","....w.ww..w.....","....w.w.w.w.....",".....www.w......",".....wwww.......",".....wwww.......","......ww........","................","................","................"],"cactus":["................","......kkkk......",".....k1w11k.....","....k1h111wk....","....k1h11112k...","...kw1111w12k...","...k1h1111112k..","...k111w11112k..","...k11111w122k..","...kw11111122k..","....k1111w12k...","....k211112k....",".....k2222k.....","......kkkk......","................","................"],"flower":["................","......kkkk......","....kk1111kk....","...k1h11k111k...","..k1h11k41111k..",".kk111k444k111kk","k1h1k44444k1112k","k1111k444k11112k",".k11111kkk11112k","..k111k111k122k.","..k11k11111k12k.","...kk1111112kk..","....k2111122k...",".....kkkkkkk....","................","................"],"leaf":["................",".......k........","......k1k.......","...k..k1k..k....","..k1kk141kk1k...","..k11k141k11k...",".kk111141112kk..","k1h11114111112k.",".k1h111411112k..","..kk1114112kk...","...k1114112k....","..k1111411112k..","..kkkkk4kkkkk...",".......B........",".......B........","................"],"herb":["................",".........kk.....","........k11k....","....kk..k1h1k...","...k11k.k112k...","...k1h1kk1kk....","...k112k4k......","....kk.k4k.kk...",".......k4kk11k..","...kk..k4k1h1k..","..k11k.k4k112k..","..k1h1kk4kkkk...","..k1122k4k......","...kkk.k4k......",".......kkk......","................"],"slab":["................","................","...kkkkkkkkk....","..k111111111kk..",".k1hh111111111k.","k1h114411111111k","k11111411111111k","k11111111114111k","k11114111111411k","k11111441111111k","k41111111111114k",".k441111111114k.","..kk444444444k..","....kkkkkkkkk...","................","................"],"bacon":["................","................","................","................",".kkkkkkkkkkkkkk.","k11111111111111k","k44444444444444k","k11111111111111k","k44444444444444k","k22222222222222k",".kkkkkkkkkkkkkk.","................","................","................","................","................"],"drumstick":["................","..........kk....",".........kwwk...","........kwWwk...",".......kwwWk....","......kwWkk.....","..kkkk11k.......",".k1111111k......","k1hh111112k.....","k1h1111112k.....","k111111122k.....","k111111222k.....",".k2111222k......","..k22222k.......","...kkkkk........","................"],"bigbone":["................","............kk..","...........kwwk.","..........kwWwk.","....kkkkkkkwwk..","...k1h11111kk...","..k1h1111111k...",".k1h111111112k..",".k11111111112k..",".k11111111122k..",".k1111111122k...","..k22222222k....","..kwkkkkkkk.....",".kwWk...........",".kWk............","..k............."],"chop":["................","................",".....kkkkkk.....","...kk111111kk...","..k1hh1111111k..","..k1h11111111k..","..k1111111112k..","..k4441111112k..","...k444411122k..","....kk4444k2k...","......kkkk.kwk..","...........kwwk.","............kwWk",".............kk.","................","................"],"froglegs":["................","................","....kk....kk....","...kwwk..kwwk...","...kwWk..kWwk...","....kwk..kwk....","....k1k..k1k....","...k1h1kk1h1k...","...k111kk111k...","..k1111kk1112k..","..k1112kk1122k..",".k11122kk11222k.",".k1122k..k1122k.",".kkkkk....kkkkk.","................","................"],"snail":["................","................",".....kkkkkk.....","....k111111k....","...k1h222211k...","..k1h2111121k...","..k112h11121k...","..k112112211k...","..k112111121k...","..k11122221k....","...k1111111k....",".kkkkkkkkkkkkkk.","k44444444444444k",".kkkkkkkkkkkkkk.","................","................"],"fish":["................","................","................","....kkkkkk......","..kk111111kk...k",".k1111111111k.kk","k1hk11111111kk1k","k11111111111111k","k11111111112222k",".k221111122kk2k.","..kk222222kk..kk","....kkkkkk.....k","................","................","................","................"],"puffer":["................",".......k........","....k..k..k.....",".....kkkkk......","...kk11111kk..k.","..k1h1111111kkk.",".k1hk11111112k1k","k111111111112k1k","k44444444412kkkk",".k44444444422k..","..kk4444442kk...","....kkkkkkk.....","...k..k..k......","................","................","................"],"fin":["................","................","........kk......",".......k1k......","......k1hk......",".....k1h12k.....","....k1h112k.....","...k1h1112k.....","..k1h11112k.....",".k1h111112k.....","k1h11111122k....","k11111112222k...","k4444444444444k.",".kkkkkkkkkkkkk..","................","................"],"shrimp":["................",".....kkkkkk.....","...kkhhhhhhkk...","..khhh1h1hhhhk..",".khh1kkkkkk1hhk.",".kh1k......k1hk.","khh1k.......kk..","kh11k...........","kh11k.......kk..","khh1k......k22k.",".kh11k...kk212k.",".khh11kkk1112k..","..khhh11111hk...","...kkhhhh11k....",".....kkkkkk.....","................"],"crab":["................",".kk..........kk.","k11k........k11k","k1h1k......k1h1k",".k11k......k11k.","..kk1kkkkkk1kk..","...k11h111111k..","..k1h1111111111k","..k111111111112k","..k111111111122k","...k2222222222k.","..k1k1k..k1k1k..","..k.k.k..k.k.k..","................","................","................"],"lobster":["..kk......kk....",".k11k....k11k...",".k1hk....k1hk...","..k1k....k1k....","...k1kkkk1k.....","....k1h111k.....","....k1h112k.....",".....k1112k.....",".....k1122k.....","......k112k.....","......k112k.....","......k122k.....",".....kk22kk.....","....k12kk21k....","....kkk..kkk....","................"],"squid":["................",".......kk.......","......k11k......",".....k1h11k.....","....k1h1111k....","....k111111k....","....kkkkkkkk....","....k1h1111k....","....k1k11k1k....","....k111111k....","....k11h112k....","....k1k1k1kk....","....k1k1k1k1k...","...k1.k1.k1.k...","...k..k..k......","................"],"octopus":["................",".....kkkkk......","....k11111k.....","...k1h11111k....","...k1h111112k...","...k11111112k...","...k1k1111k1k...","...k11111112k...","....k111112k....","...k1k1k1k1k1k..","..k1k1k1k1k1k1k.","..k1kk1kk1kk1k..",".k1k..k1k..k1k..",".kk...kk....kk..","................","................"],"oyster":["................","................","................","....kkkkkkkk....","...k22222222k...","..k2333333332k..",".k233333333332k.",".k234433333332k.",".k233444433332k.",".k233334443332k.","..k2333333332k..","...kk222222kk...",".....kkkkkk.....","................","................","................"],"turban":["................",".......kk.......","......k11k......",".....k1h12k.....","....k141412k....","....k11h112k....","...k14141412k...","...k1h111112k...","..k1414141412k..","..k11h1111122k..",".k141414141412k.",".k111111111122k.","..kk22222222kk..","....kkkkkkkk....","................","................"],"bread":["................","................","...kkkkkkkkkk...","..k2222222222k..",".k211111111112k.",".k213333333312k.",".k213333333312k.",".k213333333312k.",".k213333333312k.",".k213333333312k.",".k213333333312k.",".k211111111112k.",".k222222222222k.","..kkkkkkkkkkkk..","................","................"],"baguette":["................",".............kk.","............k12k","...........k1h2k","..........k1h12k",".........k1h412k","........k1h112k.",".......k1h412k..","......k1h112k...",".....k1h412k....","....k1h112k.....","...k1h412k......","..k1h112k.......","..k1122k........","...kkkk.........","................"],"croissant":["................","................","................","......kkkkk.....","....kk1h1h1kk...","...k1hk1h12k1k..","..k1h1k1h12k11k.",".k1h12k1112k122k",".k1h12kk222k122k","k1h12k..kkk.k12k","k1122k......k22k",".k22k........kk.","..kk............","................","................","................"],"pretzel":["................","................","...kkkk..kkkk...","..k1h11kk11h1k..",".k1hk.k11k.k12k.",".k1k..k11k..k2k.",".k1k.k1kk1k.k2k.",".k1hkk1kk1kk12k.","..k111kkkk1122k.","...kk11kk11kk...","....k12kk21k....","....k12k.k2k....",".....kk...kk....","................","................","................"],"senbei":["................","................","................",".....kkkkkk.....","...kk111111kk...","..k1h41114111k..",".k1h1111111112k.",".k111141114112k.",".k411111111122k.",".k111411141122k.","..k2111111122k..","...kk222222kk...",".....kkkkkk.....","................","................","................"],"ricebowl":["................","................","......kkkk......","....kkwwwwkk....","...kwwhwwwwwk...","..kwhwwwwwwwwk..","..kwwwwwwwwwWk..",".kkkkkkkkkkkkkk.",".k111111111112k.","..k1h111111112k.","..k1h11111112k..","...k111111122k..","....kk22222kk...",".....kkkkkk.....","................","................"],"cheese":["................","................","................","...........kk...",".........kk11k..",".......kk1h111k.",".....kk1h11111k.","...kk1h1111111k.","..k111111111111k","..k222222222222k","..k224222242222k","..k242224222422k","..k222222222222k","..kkkkkkkkkkkkkk","................","................"],"butter":["................","................","................","................","......kkkkkkkk..",".....k1hhhhhh1k.","....k11111111kk.","...k11111111k12k","...k1h111111k12k","...k11111111k12k","...k11111111k2k.","...k22222222kk..","...kkkkkkkkkk...","................","................","................"],"egg":["................","................",".......kkk......","......k111k.....",".....k1h111k....","....k1h11111k...","....k1111111k...","...k111111112k..","...k111111112k..","...k111111122k..","...k111111122k..","....k1111122k...","....k2111222k...",".....k22222k....","......kkkkk.....","................"],"milk":["................","......kkkk......","......kwwk......","......kkkk......",".....kwwwwk.....","....kwhwwwwk....","....kwhwwwwk....","....k111111k....","....k1h1111k....","....k1h1111k....","....k111111k....","....kwwwwwWk....","....kwwwwwWk....","....kWWWWWWk....",".....kkkkkk.....","................"],"bottle":["......kkkk......","......k22k......","......k11k......","......k11k......",".....k1111k.....","....k1h1111k....","....k1h1112k....","....kwwwwwWk....","....kw4w4wWk....","....kwwwwwWk....","....k1h1112k....","....k111112k....","....k111122k....","....k222222k....",".....kkkkkk.....","................"],"tokkuri":["................","......kkkk......","......kwwk......","......kwWk......",".....kwwWWk.....",".....kwwWWk.....","....kwhwwwWk....","...kwhw44wwWk...","...kwhw44wwWk...","...kwwwwwwwWk...","...kwwwwwwWWk...","....kwwwwWWk....","....kWWWWWWk....",".....kkkkkk.....","................","................"],"jar":["................","................","....kkkkkkkk....","....k222222k....","....kkkkkkkk....","...kwwwwwwwwk...","..kw11111111wk..","..kw1h111111wk..","..kw1h111111wk..","..kw44444444wk..","..kw44444444wk..","..kw11111111wk..","..kw11111122wk..","...kwwwwwwwwk...","....kkkkkkkk....","................"],"chocolate":["................","................",".....kkkkkkkk...","....k11111111k..","...k1h1k1h1k12k.","...k11k11k111k..","..kkkkkkkkkkk1k.","..k1h1k1h1k12k..","..k111k111k12k..","..kkkkkkkkkkk1k.","..k1h1k1h1k12k..","..k111k111k22k..","..kkkkkkkkkkkk..","................","................","................"],"matcha":["................","................","................","................",".....k.k.k......","....kkkkkkkk....","...k33h33333k...","..kk3h333333kk..","..k2kkkkkkkk2k..","..k1122222221k..","...k22222222k...","....kk2222kk....","......kkkk......","................","................","................"],"pile":["................","................","................","................","................","......kkk.......",".....k1h1kkk....","...kkk11k1h1k...","..k1h1kkk111k...","..k111k1h1kkkk..",".kkkkk111k1h1k..","k1h1k1h1kk111k..","k111k111k1h1k...",".kkkkkkkk111k...",".........kkk....","................"],"peanut":["................","................","................",".........kkk....","........k1h1k...",".......k1h111k..",".......k141112k.","......k1111112k.",".....k1111122k..","....k1h11122k...","...k1h41112k....","...k1111112k....","...k211122k.....","....kk222k......","......kkk.......","................"],"chestnut":["................","................",".......kk.......","......k22k......",".....k1112k.....","....k1h1112k....","...k1h111112k...","...k1h111112k...","..k1h11111112k..","..k11111111122k.","..k1111111122k..","..k4444444444k..","...k44444444k...","....kkkkkkkk....","................","................"],"coffee":["................","................","................","................","................","......kkk.......",".....k1h1kkk....","...kkk11k1h1k...","..k1h1kkk111k...","..k111k1h1kkkk..",".kkkkk111k1h1k..","k1h1k1h1kk111k..","k111k111k1h1k...",".kkkkkkkk111k...",".........kkk....","................"],"mushroom":["................",".....kkkkkk.....","...kk111111kk...","..k11hh111111k..",".k11h111111111k.",".k1111111111112k","k11111111111122k","k11111111111222k","k22211111112222k",".kkkkwwwwwwkkkk.",".....kwwwwk.....",".....kwwwWk.....",".....kwwwWk.....",".....kwwWWk.....","......kkkk......","................"],"ginger":["................","................","................",".........kkk....","...kkk..k111k...","..k111kk11h11k..",".k1h111111111k..",".k11141111411k..","..k11111111112k.","...kk1111112kk..","....k111112k....","...k11112kk.....","...k1122k.......","....kkkk........","................","................"],"clove":["................","................",".......k........","......k1k.......",".....k1h1k......","....k1h112k.....","....k1h112k.....","...k1h11112k....","...k1111112k....","...k1111122k....","....k11122k.....",".....kkkkk......","................","................","................","................"],"kernels":["................","................","................","................","...kkkk..kkkk...","..k1h11kk1h11k..","..k1111kk1111k..","..k1112kk1112k..","..k1122kk1122k..","...kkkk..kkkk...","................","................","................","................","................","................"],"nutmeat":["................","................","................",".....kkkkk......","....k11h11k.....","...k1h11111k....","...k1111111k....","..k111111112k...","..k111111122k...","..k211111222k...","...k2222222k....","....kkkkkkk.....","................","................","................","................"],"meatchunk":["................","................","................","................",".....kkkkk......","...kk11h11kk....","..k1h1111441k...","..k111144111k...","..k144111112k...","..k111111122k...","...kk22222kk....",".....kkkkk......","................","................","................","................"],"powderpile":["................","................","................","................","................","................",".......kk.......","......k1hk......",".....k11h1k.....","....k111111k....","...k11111112k...","..k1111111112k..",".k111111111122k.",".kkkkkkkkkkkkkk.","................","................"],"ricemound":["................","................","................","................","......kkkk......","....kk1h11kk....","...k1h1h1111k...","..k1h11111h11k..","..k11h11h1111k..",".k11111h11h112k.",".k1h1111111122k.",".kkkkkkkkkkkkkk.","................","................","................","................"],"leafyhead":["................","................",".....kkkkkk.....","...kk1h1111kk...","..k1h11411111k..",".k1h1141114111k.",".k111411141112k.",".k114111411112k.",".k141114111122k.",".k111411141122k.","..k1141114122k..","...kk222222kk...",".....kkkkkk.....","................","................","................"],"sausage":["................","................","...........kk...","..........k12k..",".........k1h12k.","........k1h112k.",".......k1h112k..","......k1h112k...",".....k1h112k....","....k1h112k.....","...k1h112k......","..k11122k.......","..k1222k........","...kkkk.........","................","................"],"block":["................","................","................","................","....kkkkkkkkkk..","...khhhhhhhhk2k.","..khhhhhhhhk22k.","..kkkkkkkkkk22k.","..k11111111k22k.","..k1h111111k22k.","..k11111111k2k..","..k11111111kk...","..kkkkkkkkkk....","................","................","................"],"beads":["................","................","................","................","................","................","................",".......h1h......","......1h1h1.....",".....h1h1h1h....","....1h1h1h1h1...","...h1h1h1h1h1h..","..1h1h1h1h1h1h1.","..kkkkkkkkkkkkk.","................","................"],"urchin":["................","..k...k..k...k..","...k..k..k..k...",".k..kkkkkkk..k..","..kk1111111kk...",".k11111111111k..","k1111344431111k.",".k113444443111k.","k1113444443111k.",".k11134443111k..","..k1111111111k..",".k.kk11111kk.k..","...k..kkkk..k...","..k...k..k...k..","................","................"],"sheet":["................","................","................","..kkkkkkkkkkkk..","..k1111111111k..","..k1h11111111k..","..k1111111111k..","..k1111111111k..","..k1111111111k..","..k1111111111k..","..k1111111112k..","..k1111111122k..","..kkkkkkkkkkkk..","................","................","................"],"shell":["................","................","................","................",".....kkkkkk.....","...kk141414kk...","..k1h41414141k..",".k1h4141414141k.",".k141414141412k.",".k414141414122k.","..k2222222222k..","...kkkkkkkkkk...","................","................","................","................"],"noodles":["................","................","................","................","....kkkkkkkk....","..kk11111111kk..",".k114444441111k.","k11111111144111k","k14444111111111k","k11111444444411k",".k441111111142k.","..k2222444222k..","...kk222222kk...",".....kkkkkk.....","................","................"]},"I":{"トマト":["round","#d63a2f","#9c2320","#ea5a48","#f4d35e"],"にんじん":["root","#f08a24","#b85d14","#f6a24e","#f9cf8a"],"玉ねぎ":["bulb","#d9a25a","#a8702e","#f4ead4","#e2d2b0"],"にんにく":["bulb","#f2ecdf","#c9bda6","#fbf6ea","#e8dcc2"],"じゃがいも":["tuber","#d4a868","#a37a3e","#f6e6b4","#f0dca0"],"なす":["long","#8a4bb0","#4b2468","#efe4c4","#c4b07e"],"きゅうり":["cucumber","#4f9a3a","#2f6a24","#d8eebc","#a8d48a"],"とうもろこし":["corn","#f6d04d","#c79a1e","#f8e48a","#f6d04d"],"ブロッコリー":["floret","#4f9a3a","#2f6a24","#b8d89a","#a0c880"],"チンゲン菜":["leafy","#5aa83a","#2f6e2a","#e8f2d4","#b8d89a"],"ピーマン":["pepper","#3f9a34","#25661f","#e0f0cc","#f4f0d8"],"唐辛子":["chili","#d93027","#952018","#f07060","#f6d04d"],"きのこ":["mushroom","#a5673f","#6e3f22","#efe2c6","#d6c098"],"ピーナッツ":["peanut","#d9a868","#a87838","#f2dcb0","#e8cc98"],"栗":["chestnut","#8a4f2a","#5a3018","#f2d48a","#d8b878"],"あずき":["pile","#8a2a2a","#5a1818","#d8b0a0","#c89a8a"],"えんどう豆":["pod","#6fb84a","#3f7f2a","#a8dc7a","#8ccc5e"],"しょうが":["ginger","#e0c08a","#b08a50","#f6ecc4","#ecd8a0"],"オリーブ":["smallround","#5f7a2a","#3a4d18","#c8d090","#a08a5a"],"アボカド":["pear","#3f5a24","#25381a","#cfe08a","#8a5a2a"],"食パン":["bread","#f2ead8","#b8803e","#fbf4e2","#f4e8cc"],"バゲット":["baguette","#d99a4a","#a06424","#f6e2b0","#f0d8a0"],"チーズ":["cheese","#f6d04d","#e0b030","#f8e48a","#f0c840"],"卵":["egg","#fff6e4","#d9cdb6","#fffaf0","#f4b829"],"バター":["butter","#f8e48a","#d8bc52","#fbefb0","#f6e8a0"],"牛肉":["slab","#b8403e","#7a2422","#e07a78","#fff1e4"],"鶏もも":["drumstick","#f1c3a8","#cf8f78","#f7e3d0","#fff6ea"],"ベーコン":["bacon","#c8504a","#8a2a28","#f4c4b0","#f8e0d0"],"骨付き肉":["bigbone","#a8503a","#6e2e20","#e08a70","#fff1e4"],"白身魚":["fish","#a9c0d0","#6a879c","#f8f0e8","#ead0c4"],"えび":["shrimp","#f08a24","#b85d14","#fbe6dc","#f39a7c"],"かに":["crab","#d9503a","#9a2e20","#fbf0e8","#f4b0a0"],"オマール海老":["lobster","#c8402e","#7a1e18","#fbeae0","#f09a80"],"いか":["squid","#f4e8e0","#d0b8a8","#fbf6f2","#e8d0c4"],"たこ":["octopus","#c8504a","#8a2a28","#f8ece4","#f0b0a0"],"牡蠣":["oyster","#8a8a80","#5a5a52","#e8e0d0","#b8b0a0"],"さつまいも":["tuber","#b04a6a","#7a2a44","#f6d888","#f0d070"],"レモン":["citrus","#f6d04d","#c79a1e","#fbe89a","#fffbe4"],"みかん":["plain","#f08a24","#b85d14","#f6b04e","#f8c060"],"りんご":["apple","#d63a2f","#9c2320","#fbf0d0","#8a5a2a"],"洋梨":["pear","#d8c850","#a89a2a","#fbf6d8","#8a6a2a"],"もも":["plain","#f4a0a0","#d06a78","#fbe0c8","#d88a60"],"さくらんぼ":["cherry","#d0283a","#8a1424","#f07080","#fbd0d0"],"いちご":["berry","#d63a2f","#9c2320","#f4908a","#fff0ee"],"ブルーベリー":["smallround","#4a5aa8","#2a3470","#a8a0d0","#d8d0f0"],"ぶどう":["cluster","#7a3a9a","#4a2068","#c8e0a0","#a8c080"],"メロン":["melon","#a8d07a","#6fa04a","#e8f4b0","#d8ec98"],"バナナ":["banana","#f6d04d","#c79a1e","#fbf4d0","#f4ecc0"],"パイナップル":["pineapple","#e8b030","#a87418","#fbe880","#f6dc70"],"マンゴー":["citrus","#f4a030","#c8601c","#fbc860","#fbe0a0"],"ココナッツ":["plain","#8a5a3a","#5a3820","#fbfaf4","#f4f0e4"],"キウイ":["tuber","#9a7a4a","#6a5030","#8cc04a","#2b1d1a"],"はちみつ":["jar","#f0a830","#c87818","#f6c860","#f6c860"],"チョコレート":["chocolate","#6a3a22","#42220f","#8a5030","#7a4228"],"かぼちゃ":["pumpkin","#3f6a3a","#25452a","#f4a030","#f6c860"],"すいか":["watermelon","#3f8a34","#25661f","#e84a4a","#2b1d1a"],"青りんご":["apple","#9ad04a","#6aa02a","#fbf6d0","#8a5a2a"],"ハーブ":["herb","#5aa83a","#2f6e2a","#a8dc7a","#3f7f2a"],"スプラウト":["sprout","#c8a878","#8a6a40","#e8f4c8","#8ccc5e"],"茶葉":["leaf","#3f7a34","#25501f","#8cbc6a","#a8dc7a"],"たけのこ":["bamboo","#c89a5a","#8a6030","#f8ecc8","#f0dcb0"],"桜の花":["flower","#f8c0d0","#e090a8","#fbe8ee","#f6d04d"],"食用菊":["flower","#f6d04d","#c79a1e","#fbf0b0","#e8a030"],"バラの花びら":["flower","#d8304a","#981a30","#f080a0","#f8d0d8"],"もみじ":["leaf","#e04a24","#a02a14","#f08a50","#f6b030"],"ひまわりの種":["pile","#5a5a52","#3a3a34","#f2ecd8","#e8e0c8"],"サボテン":["cactus","#5aa83a","#2f6e2a","#c8e8a0","#a8d07a"],"抹茶":["matcha","#5a4a3a","#3a2e22","#8cbc4a","#a8d06a"],"コーヒー":["coffee","#5a3420","#3a1e10","#a87a50","#8a5a30"],"赤ワイン":["bottle","#5a1a2a","#3a0e1a","#9a2a40","#9a2a40"],"日本酒":["tokkuri","#f2ecdf","#c9bda6","#f8f8f0","#3a5a9a"],"牛乳":["milk","#4a8ad0","#2a5a9a","#fbfaf4","#4a8ad0"],"せんべい":["senbei","#c8803a","#8a5020","#f2c890","#e8b070"],"クロワッサン":["croissant","#e0a040","#a06a1e","#fbe4b0","#f6dca0"],"プレッツェル":["pretzel","#a8602a","#6a3a14","#f2d0a0","#e8c090"],"鴨肉":["slab","#8a2e2e","#5a1818","#c86a6a","#f8e8d8"],"豚肉":["slab","#e88a80","#b85a54","#f8c8c0","#fff4ec"],"ラム肉":["chop","#b04a42","#782a26","#e88a80","#fff1e4"],"鹿肉":["slab","#7a2224","#4a1214","#b84a4a","#e8c8c0"],"うさぎ肉":["slab","#e8b0a0","#b87a6a","#f8dcd0","#fff4ec"],"七面鳥":["bigbone","#e8b898","#b88060","#f8e0cc","#fff4ec"],"食用ガエル":["froglegs","#f2d0b8","#c8a088","#fbeee0","#fff6ea"],"ワニ肉":["slab","#e8d8c0","#b8a080","#fbf0e0","#c8b090"],"エスカルゴ":["snail","#a87a4a","#6a4a2a","#d8b890","#3f7a34"],"鯛":["fish","#e86a70","#b03a48","#fbeee8","#f4c8c8"],"ふぐ":["puffer","#c8b890","#8a7a5a","#fbf6f0","#fbf6f0"],"フカヒレ":["fin","#c8a878","#8a6a44","#f2dcb0","#e8c890"],"サザエ":["turban","#6a5a4a","#42362a","#e8d0b0","#a89a80"],"米":["ricemound","#fbf8f0","#ddd4c0","#fbf8f0","#f0ead8"],"大根":["root","#f4f0e6","#c8c0b0","#fbf8f2","#efe8dc"],"かぶ":["plain","#f4f0e6","#c8c0b0","#fbf8f2","#efe8dc"],"キャベツ":["leafyhead","#9ad06a","#5f9a3a","#e8f4c8","#c8e4a0"],"レタス":["leafyhead","#a8dc70","#6aa840","#eef8d8","#d0eca8"],"ほうれん草":["leafy","#3f8a34","#25661f","#cde8b0","#8cc46a"],"アスパラガス":["chili","#7ab84a","#4a8030","#e0f0c0","#b8dc90"],"ズッキーニ":["cucumber","#3f7a2a","#25501a","#f0f0c8","#d8dca0"],"パプリカ":["pepper","#e8402e","#a82418","#f88070","#fbe8d8"],"オクラ":["chili","#5aa83a","#2f6e2a","#d8f0b8","#f4f8e8"],"ごぼう":["cucumber","#8a6a4a","#5a4430","#f2ead8","#d8ccb0"],"れんこん":["tuber","#e0c8a0","#b09870","#fbf4e4","#8a7a60"],"里芋":["tuber","#8a6a50","#5a4434","#fbf6ee","#ece4d8"],"長ねぎ":["cucumber","#f4f4e4","#5aa83a","#fbfbf0","#e8f0d0"],"ラディッシュ":["plain","#e04a6a","#a82a48","#fbf6f4","#f4e4e8"],"ビーツ":["plain","#8a1e4a","#5a0e2e","#c8306a","#e85a8a"],"アーティチョーク":["floret","#7a9a5a","#4f6a3a","#e8e8c0","#c8c8a0"],"トリュフ":["tuber","#3a2a22","#22180f","#8a7a6a","#d8ccbc"],"松茸":["mushroom","#a87a50","#6e4a2a","#fbf4e4","#ece0c8"],"しいたけ":["mushroom","#6a4430","#42281a","#f2e8d8","#e0d0b8"],"トウガン":["melon","#4f7a4a","#2f5030","#f2f4e4","#e0e8c8"],"わさび":["root","#8ab86a","#5a8a40","#d8f0c0","#b8e0a0"],"しそ":["leaf","#3f8a34","#25661f","#a8d88a","#8cc46a"],"バジル":["herb","#3f9a34","#25661f","#a8dc7a","#3f7f2a"],"ミント":["herb","#5ab84a","#2f7e2a","#b8ec90","#3f8f2a"],"黒こしょう":["pile","#3a2e28","#22180f","#8a7a6a","#5a4a3a"],"シナモン":["baguette","#a85a2a","#6a3414","#d8905a","#e8b080"],"バニラ":["chili","#3a2418","#22140a","#5a3a28","#2b1d1a"],"サフラン":["pile","#d8401e","#981e10","#f08050","#f6c030"],"山椒":["cluster","#5a9a3a","#2f6a24","#c8e0a0","#a8c080"],"八角":["flower","#8a4a2a","#5a2e18","#c8885a","#6a3a20"],"ゆず":["plain","#f6d030","#c8a018","#fbe890","#fbf4c8"],"ライム":["citrus","#6ab83a","#3f8424","#c8ec90","#e8f8c8"],"いちじく":["pear","#7a3a6a","#4a2244","#f08a8a","#f4d8b0"],"柿":["plain","#f08a24","#b85d14","#f8b050","#f8d090"],"びわ":["pear","#f4a830","#c87818","#fbd070","#8a5a2a"],"ライチ":["plain","#c8404a","#8a2030","#fbf4ec","#f0e0d0"],"ざくろ":["apple","#b8283a","#7a1424","#e83a4a","#fbd0d0"],"ラズベリー":["cluster","#d83a5a","#981e38","#f08aa0","#fbd0d8"],"グレープフルーツ":["plain","#f6d050","#c8a028","#f88a70","#fbc8b8"],"アプリコット":["plain","#f4a040","#c87020","#f8c060","#a86a30"],"梅":["plain","#a8c83a","#78982a","#e8f0a0","#d8c880"],"ドラゴンフルーツ":["pear","#e83a8a","#a81e5a","#fbf4f4","#2b1d1a"],"ハム":["slab","#f0a0a0","#c87070","#f8c8c8","#fff0ec"],"ソーセージ":["sausage","#c8603a","#8a3a20","#f0b090","#f8d8c0"],"フォアグラ":["block","#f0d0a0","#c8a070","#fbe8c8","#f8e0b8"],"牛タン":["slab","#d89090","#a86060","#f0c0b8","#f8e0d8"],"レバー":["slab","#6a2222","#421212","#8a3a3a","#7a2a2a"],"和牛":["slab","#d04a48","#8a2a28","#f0a0a0","#fff4ec"],"鶏むね":["slab","#f4c8b8","#d0a090","#fbe8e0","#fbf0ea"],"鳩":["drumstick","#a85a4a","#6e3428","#d8907a","#fff1e4"],"馬肉":["slab","#a8283a","#701420","#e05a6a","#f8d8d8"],"うずらの卵":["egg","#e8dcc0","#a8987a","#fffaf0","#f4b829"],"鮭":["fish","#8aa0b8","#5a7088","#f88a5a","#fbc0a0"],"まぐろ":["fish","#4a5a7a","#2a3450","#d8303a","#e8606a"],"さば":["fish","#5a8aa8","#2a5a78","#e8c8b8","#d0a090"],"鮎":["fish","#a8b890","#788a60","#f4ece0","#e0d0c0"],"うなぎ":["cucumber","#3a3a2a","#22221a","#f4e8d8","#e8d8c0"],"ホタテ":["shell","#e8a888","#b87a5a","#fbf4ec","#f4e0d0"],"あさり":["shell","#a8988a","#6a5a50","#f4e8d8","#e8d8c8"],"アワビ":["shell","#6a7a5a","#42503a","#e8d8b0","#d8c898"],"うに":["urchin","#3a3022","#221a12","#f4a030","#f8c060"],"いくら":["beads","#f05a24","#b03410","#f8904a","#f8904a"],"キャビア":["beads","#2a2a2a","#151515","#4a4a4a","#4a4a4a"],"明太子":["sausage","#e85a6a","#a83040","#f4909a","#f8c0c8"],"のり":["sheet","#2a4a2a","#152a15","#3a5a3a","#3a5a3a"],"昆布":["sheet","#4a5a3a","#2a3a22","#6a7a5a","#6a7a5a"],"豆腐":["block","#f8f8f0","#d8d4c8","#fbfbf8","#f0f0e8"],"餅":["block","#fbfaf4","#d8d4c4","#fbfbf8","#f4f2ea"],"ブリオッシュ":["bread","#f0e0b0","#c88a30","#fbf0d0","#f4e4b8"],"パスタ":["baguette","#f0d080","#c8a050","#f8e4a8","#f4dc98"],"そば粉":["powderpile","#b8a890","#8a7a64","#d8ccb8","#c8bca4"],"生クリーム":["milk","#e8e0c8","#b8ac90","#fbfaf4","#e8e0c8"],"ヨーグルト":["jar","#f4f4ec","#c8c8bc","#fbfbf6","#fbfbf6"],"モッツァレラ":["egg","#fbfaf4","#d8d4c4","#fbfbf8","#f4f2ea"],"ブルーチーズ":["cheese","#f0ecd8","#c8c0a0","#f8f4e4","#4a6a8a"],"くるみ":["chestnut","#a8784a","#6e4a2a","#e8d0a8","#c8a878"],"アーモンド":["peanut","#b8784a","#7a4a28","#f4e4c8","#e8d0b0"],"ピスタチオ":["peanut","#e0cfa0","#a89870","#a8c870","#8ab050"],"ごま":["pile","#f0e4c8","#c8b890","#f8f0dc","#e8dcc0"],"松の実":["pile","#f0dca0","#c8b070","#f8ecc8","#ecdcb0"],"あんこ":["jar","#5a1e1e","#3a1010","#7a2a2a","#7a2a2a"],"カラメル":["jar","#a85a1a","#6e3a0e","#c87a2a","#c87a2a"],"メープルシロップ":["bottle","#c87a2a","#8a4e14","#e0a04a","#e8e0d0"],"きな粉":["powderpile","#d8b878","#a88a50","#ecd4a0","#e0c890"],"マシュマロ":["block","#fbf6f0","#e0d4c8","#fbfaf8","#f8f0ea"],"白ワイン":["bottle","#c8d080","#8a9a40","#e8ecb0","#e8e0d0"],"シャンパン":["bottle","#2a4a2a","#152a15","#3a5a3a","#f0d060"],"紹興酒":["tokkuri","#a86a3a","#6e4220","#c88a5a","#f0d0a0"],"ブランデー":["bottle","#8a4a1a","#5a2a0a","#b8702a","#e8e0d0"],"ビール":["bottle","#6a4a1a","#42280a","#f0c040","#e8e0d0"],"干し貝柱":["smallround","#d8b070","#a8803a","#f0d8a0","#e8c888"],"ピータン":["egg","#3a3022","#221a12","#5a4a22","#2a4a3a"],"ザーサイ":["tuber","#8ab05a","#5a803a","#d8e8b0","#c8d898"],"クコの実":["cluster","#e8402e","#a82418","#f88070","#f8b0a0"],"なつめ":["plain","#a83a2a","#6e2418","#f0d0a0","#e0b880"],"白きくらげ":["flower","#f4f0e0","#c8c0a8","#fbf8f0","#ece4d0"],"ツバメの巣":["shell","#f4ecd8","#c8b898","#fbf6ec","#e8dcc0"],"くらげ":["sheet","#e8d8b0","#b8a880","#f4ecd0","#e0d0a8"],"すっぽん":["shell","#4a5a3a","#2a3a22","#e8c8b0","#d8b0a0"],"鱧":["cucumber","#b8b8a8","#7a7a6a","#fbf6f0","#ece4dc"],"白子":["meatchunk","#f8f4ec","#d8d0c0","#fbfaf4","#f0e8dc"],"あん肝":["block","#f0a878","#c87850","#f8c8a0","#f4b890"],"からすみ":["block","#d88a30","#a85a18","#f0b050","#e8a040"],"このわた":["beads","#8a5a3a","#5a3a22","#b88a5a","#b88a5a"],"ほや":["urchin","#e86a3a","#a83a1e","#f8a060","#f8c080"],"ジュンサイ":["beads","#6a9a4a","#3f6a2a","#a8d088","#a8d088"],"ふきのとう":["floret","#b8d888","#7aa04a","#e8f4c8","#d0e8a8"],"たらの芽":["herb","#7ab84a","#4a8030","#c8e8a0","#3f7f2a"],"銀杏":["smallround","#e8d050","#b8a028","#f4e888","#f0e070"],"百合根":["bulb","#f4ecd8","#c8b898","#fbf6ec","#ece0c8"],"湯葉":["sheet","#f4e0a8","#c8b070","#f8ecc8","#f0e0b0"],"麩":["block","#f4ead0","#c8b890","#fbf4e4","#f0e4c8"],"こんにゃく":["block","#8a8a80","#5a5a52","#b0b0a8","#4a4a42"],"ちくわ":["sausage","#e0b070","#a87838","#fbf4e4","#f0e4c8"],"フェンネル":["bulb","#d8ecb0","#a0c070","#f4f8e0","#e0ecc0"],"エシャロット":["bulb","#a8705a","#6e4430","#f0dce0","#e0c0c8"],"セロリ":["leafy","#a8d070","#6a9a40","#e8f4c8","#c8e0a0"],"ケッパー":["cluster","#6a7a3a","#3f4a22","#a8b070","#a8b070"],"アンチョビ":["fish","#5a6a7a","#3a4450","#c87a6a","#d89a8a"],"クレソン":["herb","#3f8a34","#25661f","#a8d88a","#2f6a24"],"猪肉":["slab","#9a3a32","#622018","#d87a6a","#fff1e4"],"エイ":["fin","#9aa0a8","#6a7078","#f4eee8","#e8e0d8"],"仔牛":["slab","#f0b0a8","#c88078","#fbd8d0","#fff4ec"],"うずら":["drumstick","#c8906a","#8e5a3a","#f0c8a8","#fff1e4"],"いなご":["chili","#8a7a3a","#5a4e22","#b8a868","#b8a868"],"パクチー":["herb","#4aa83a","#2a7020","#a8dc7a","#3f7f2a"],"レモングラス":["cucumber","#c8dc90","#90a860","#eef4d0","#dce8b0"],"ドリアン":["urchin","#a8b040","#6a7020","#f4e090","#f0d070"],"パッションフルーツ":["plain","#6a2a5a","#42183a","#f6c830","#2b1d1a"],"カシス":["cluster","#3a1a3a","#200a20","#7a2a5a","#a04a7a"],"マスカルポーネ":["block","#fbf6e8","#e0d4b8","#fbfaf2","#f8f0dc"],"白菜":["leafyhead","#e8f0c8","#b8c890","#f8fbe8","#e0ecc0"],"もやし":["sprout","#f4f0e0","#c8c0a8","#fbf8f0","#ece8d8"],"ニラ":["herb","#3a7a2a","#22501a","#90c870","#2a5a20"],"納豆":["pile","#a87840","#6e4a22","#c89a60","#c89a60"],"パルミジャーノ":["cheese","#f0d890","#c8a860","#f8ecc0","#e8c878"],"ペコリーノ":["cheese","#f4ecd0","#c8bc98","#fbf6e4","#8a6a3a"],"リコッタ":["powderpile","#fbf8f0","#ddd6c4","#fbfaf4","#f0ead8"],"ブッラータ":["egg","#fbfaf0","#d8d2bc","#fbfbf6","#efe8d0"],"パンチェッタ":["bacon","#d86a64","#9a3a36","#fbe0d8","#f8e8e0"],"グアンチャーレ":["slab","#f0c8b8","#c89888","#fbe4dc","#fff4ee"],"サラミ":["sausage","#9a2a2a","#5e1616","#d86a6a","#f8e8e0"],"ポルチーニ":["mushroom","#8a4a22","#5a2c12","#f4e8cc","#e8d8b0"],"ルッコラ":["herb","#4a9a34","#2a6a20","#a0d07a","#2f6a24"],"ラディッキオ":["leafyhead","#a02a4a","#681832","#f4e8ec","#f4e8ec"],"カーヴォロネロ":["leafy","#2f4a2a","#1a2e18","#d8e4c8","#6a8a5a"],"ポレンタ":["powderpile","#f4c840","#c89a20","#f8e080","#f0d060"],"白いんげん豆":["kernels","#f6f0e0","#d0c4a8","#fbf8ee","#ece4d0"],"バルサミコ酢":["bottle","#2a1a12","#140c08","#4a2a1a","#c8a060"],"マルサラ酒":["bottle","#a8601e","#6e3a10","#d88a3a","#f4e0b0"],"オレガノ":["herb","#6a8a3a","#425a22","#a8c070","#4a6a2a"],"ローズマリー":["herb","#3a6a4a","#22442e","#7aa088","#2a4a34"],"セージ":["leaf","#8aa08a","#5a7060","#c0d0c0","#d8e4d8"],"ムール貝":["shell","#2a2a3a","#14141e","#4a4a6a","#5a5a7a"],"サヴォイアルディ":["sausage","#e8c080","#b88a4a","#f8e0b0","#fbf6ec"],"花椒":["pile","#a83a2a","#6e2018","#d8705a","#d8705a"],"陳皮":["sheet","#c8702a","#8a4618","#e8a050","#e8a050"],"豆豉":["pile","#2e2420","#181210","#4a3a32","#4a3a32"],"春雨":["noodles","#f4f4ec","#c8c8bc","#fbfbf6","#b8b8a8"],"中華麺":["noodles","#f4dc80","#c8a848","#f8ecb0","#b08a30"],"餃子の皮":["senbei","#f8f4e8","#d8d0bc","#fbfaf4","#ece6d4"],"腸詰":["sausage","#b8302a","#781a18","#e07060","#f4d0c0"],"スペアリブ":["chop","#c8604a","#8a3a2a","#f0a088","#fff1e4"],"きくらげ":["flower","#4a3428","#2a1c14","#6a5040","#3a2a20"],"空心菜":["herb","#4aa03a","#2a6a22","#a8d888","#c8e8a8"],"豆苗":["sprout","#9ad070","#5a9a3a","#d8f0c0","#8ccc5e"],"干しえび":["pile","#e8806a","#b0503e","#f4b0a0","#f4b0a0"],"ナマコ":["cucumber","#4a3a2e","#2a2018","#a89078","#6a5444"],"蓮の実":["kernels","#f0e4c4","#c8b890","#f8f0dc","#e8dcb8"],"杏仁":["nutmeat","#f4ecd8","#d0c0a0","#fbf6ec","#ece0c8"],"タピオカ":["beads","#3a2a24","#1e1410","#5a4438","#5a4438"],"金華ハム":["slab","#b04a3a","#702a20","#e08070","#f8e0d0"],"エストラゴン":["herb","#6aa04a","#3f7030","#b0d890","#4a8034"],"マスタード":["jar","#d8b020","#a07c10","#f0d050","#f0d050"],"コルニッション":["cucumber","#5a7a2a","#3a5218","#c8d890","#a8c070"],"グリュイエール":["cheese","#f0d070","#c8a040","#f8e4a0","#d8b050"],"カマンベール":["senbei","#fbf6e8","#d8ccb0","#f8ecc0","#f0e0b0"],"山羊のチーズ":["sausage","#fbfaf0","#d8d4c4","#fbfbf6","#f0ece0"],"エクルヴィス":["lobster","#a8402e","#6e2018","#fbeae0","#f09a80"],"舌平目":["fish","#a8906a","#6e5a40","#fbf6f0","#ece4dc"],"ラングスティーヌ":["lobster","#f0a090","#c06a5a","#fbf0ea","#f8c0b0"],"モリーユ":["pineapple","#8a6a4a","#5a4430","#e8d8c0","#4a3422"],"ポワロー":["leafy","#5a8a3a","#3a6024","#f4f8e8","#c8e0a8"],"ブーダン・ノワール":["sausage","#3a1a1e","#200c10","#5a2a2e","#c8a0a0"],"リ・ド・ヴォー":["meatchunk","#f4e0d4","#d0b4a4","#fbf0e8","#f0d8cc"],"カルヴァドス":["bottle","#c8802a","#8a5418","#e8a850","#e8d8a0"],"レンズ豆":["pile","#8a7a3a","#5a4e22","#b0a060","#b0a060"],"パイ生地":["sheet","#f0dca0","#c8a868","#f8ecc8","#e8d098"],"みょうが":["bulb","#e090a0","#b06070","#f8e8e0","#f0d0c8"],"三つ葉":["herb","#7ac04a","#4a8a2a","#c8e8a8","#e8f4d8"],"木の芽":["leaf","#6ac03a","#3a8a20","#b0e080","#d0f0a8"],"春菊":["leafy","#3f8a34","#25661f","#e8f2d4","#a8d088"],"水菜":["herb","#6ab84a","#3f8030","#e8f4d8","#f4f8ec"],"菜の花":["floret","#e8d040","#a8a020","#a8d070","#f0e070"],"かつお":["fish","#3a4a6a","#22304a","#c84a4a","#e07070"],"鰤":["fish","#6a8aa8","#40607a","#e8a898","#f0c0b0"],"秋刀魚":["cucumber","#7a90a8","#4a5a70","#e8d8d0","#c8b0a8"],"穴子":["cucumber","#6a5a3a","#423822","#f4ece0","#e8dcc8"],"しらす":["pile","#f8f4ec","#d8d0c0","#fbfaf4","#e8e0d0"],"ひじき":["pile","#2a2a24","#141410","#444438","#444438"],"油揚げ":["block","#e0a850","#a87428","#f8e8c0","#f0d8a0"],"白玉粉":["powderpile","#fbfbf8","#dcdcd4","#fbfbf8","#f0f0e8"],"寒天":["block","#f0f0e0","#c8c8b4","#f8f8ec","#e8e8d8"],"黒蜜":["jar","#3a2018","#1e100a","#5a3424","#5a3424"],"すだち":["citrus","#5aa03a","#3a7024","#e8f0a8","#f8fbe4"],"プルーン":["plain","#4a2a4a","#2a142a","#c8a050","#a07830"],"カリフラワー":["floret","#f4f0e0","#c8c0a8","#fbf8f0","#a0c880"],"ししとう":["chili","#5aa03a","#3a7024","#c8e8a0","#f4f0d8"],"ゴーヤ":["cucumber","#5aa83a","#2f7020","#e8f4d0","#f8f4e8"],"あじ":["fish","#9ab0c0","#5a7488","#f0d8d0","#e8c0b8"],"いわし":["fish","#5a7a9a","#3a5470","#e8c8c0","#d8a8a0"]},"C":{"にんにく":["clove","#f6f0e2","#d4c8b0","#fbf8ee","#f0e8d4"],"ピーナッツ":["kernels","#e8c890","#b88a50","#f2dcb0","#ecd4a4"],"栗":["nutmeat","#f2d070","#c8a040","#f8e4a0","#f0d890"],"かに":["meatchunk","#fbf0e8","#e0c4b8","#fbf6f2","#f08070"],"牡蠣":["meatchunk","#e8e0d0","#b8ae9c","#f4eee4","#8a8478"],"サザエ":["meatchunk","#e8d4b0","#b89a70","#f4e8d0","#6a7a3a"],"エスカルゴ":["meatchunk","#8a6a4a","#5a4430","#b8946a","#5a4430"],"牛乳":["@liquid","#fbfaf4","#d9cdb6","#fbfaf4","#ece4d0"],"赤ワイン":["@liquid","#8a1e34","#5a0e1a","#a83048","#a83048"],"日本酒":["@liquid","#f4f2e4","#d8d4bc","#f8f8ec","#ecead8"],"はちみつ":["@liquid","#f0a830","#c87818","#f6c860","#f6c860"],"抹茶":["powderpile","#7aac3a","#4f7a24","#9cc860","#8cbc4a"],"米":["ricemound","#fbf8f0","#ddd4c0","#fbf8f0","#f0ead8"],"ホタテ":["meatchunk","#fbf4ec","#e0d0c0","#fbfaf4","#f8e8d8"],"あさり":["meatchunk","#f0d8b8","#c8a888","#f8ecd8","#e8b090"],"アワビ":["meatchunk","#e8d8b0","#b8a880","#f4ecd0","#8a9a6a"],"うに":["meatchunk","#f4a030","#c87018","#f8c060","#f8c060"],"生クリーム":["@liquid","#fbf8ee","#e0d8c4","#fbfaf4","#fbfaf4"],"ヨーグルト":["@liquid","#f8f8f0","#d8d8cc","#fbfbf6","#fbfbf6"],"くるみ":["nutmeat","#c8a070","#8a6a40","#e8d0a8","#d8b888"],"アーモンド":["kernels","#c8885a","#8a5a34","#f4e4c8","#e8d0b0"],"ピスタチオ":["kernels","#8ab850","#5a8a34","#c8e090","#a8d070"],"あんこ":["@liquid","#5a1e1e","#3a1010","#7a2a2a","#7a2a2a"],"カラメル":["@liquid","#a85a1a","#6e3a0e","#c87a2a","#c87a2a"],"メープルシロップ":["@liquid","#c87a2a","#8a4e14","#e0a04a","#e0a04a"],"白ワイン":["@liquid","#f0ecb0","#c8c880","#f4f2c8","#f4f2c8"],"シャンパン":["@liquid","#f4e8a0","#d0c070","#f8f0c0","#f8f0c0"],"紹興酒":["@liquid","#a86a3a","#6e4220","#c88a5a","#c88a5a"],"ブランデー":["@liquid","#b8702a","#8a4a1a","#d0904a","#d0904a"],"ビール":["@liquid","#f0c040","#c89020","#f8e0a0","#f8e0a0"],"すっぽん":["meatchunk","#e0c0a8","#b08a78","#f0dccc","#f0dccc"],"ほや":["meatchunk","#f8a060","#c87038","#fbc890","#fbc890"],"ドリアン":["meatchunk","#f4e090","#c8b050","#f8ecb0","#f8ecb0"],"バルサミコ酢":["@liquid","#3a2014","#1e0e08","#5a3020","#5a3020"],"マルサラ酒":["@liquid","#b86a24","#7a4214","#d88a3a","#d88a3a"],"ムール貝":["meatchunk","#f0a050","#c07028","#f8c888","#f8c888"],"マスタード":["@liquid","#d8b020","#a07c10","#f0d050","#f0d050"],"エクルヴィス":["shrimp","#f08a5a","#b85a34","#fbe6dc","#f39a7c"],"カルヴァドス":["@liquid","#d08a30","#90581a","#e8a850","#e8a850"],"黒蜜":["@liquid","#3a2018","#1e100a","#5a3424","#5a3424"]}};            // S: 形 / I: 食材ごとの形と色 / C: 殻・容器を外した中身
@@ -1099,6 +1258,7 @@ hold.addEventListener('pointerdown', e => {
 });
 function release(){
   if (!gateOpen) return;
+  if (!holdSeen){ holdSeen = true; try { localStorage.setItem('gm_hold_seen', '1'); } catch(_) {} document.getElementById('holdNote').hidden = true; }
   gateOpen = false; hold.classList.remove('on');
   phase = 'settle'; settleAt = performance.now();
   updateHold(); updateStatus();
@@ -2216,7 +2376,20 @@ function updateRecipeMarks(){
   for (const c of COMBOS){ const u = matchByNames(c, inDrum); if (u){ drumCombos.push(c); u.forEach(p => p.rmark = true); } }
 }
 // 皿の中で成立する定番料理を探す（必要な食材が多いものを優先）
+// 皿ごとに、プレイヤーが選んだ定番（COMBOS の番号）。条件を満たしている間はそれを優先する
+let comboPick = {};
+function comboOk(c, items){
+  const used = new Set();
+  for (const alts of c.req){
+    const p = items.find(q => !used.has(q) && alts.includes(ing(q)[1]) && (!c.m || !c.m[ing(q)[1]] || c.m[ing(q)[1]].includes(q.method)));
+    if (!p) return null;
+    used.add(p);
+  }
+  return used;
+}
 function findCombo(items){
+  const pk = items.length ? comboPick[items[0].slot] : undefined;
+  if (pk !== undefined){ const u = comboOk(COMBOS[pk], items); if (u) return {c: COMBOS[pk], used: u, sc: 0}; }
   let best = null;
   for (const c of COMBOS){
     const used = new Set(); let ok = true;
@@ -2320,10 +2493,10 @@ function statusText(){
   const nm = `<b>${slotName(curSlot)}</b>（${slotGen(curSlot)}）`;
   if (phase === 'spin'){
     if (gateOpen) return `<b>開放中…</b> ${results[curGrab].length}個`;
-    return (emptyTry ? '何も出てこなかった。もう一度。<br>' : '') + `${curSlot+1}皿目 ${nm}：狙いが<wbr>排出口に来たら<wbr>ボタンを長押し`;
+    return (emptyTry ? '何も出てこなかった。もう一度。<br>' : '') + `${curSlot+1}皿目 ${nm}`;
   }
   if (phase === 'settle') return `${nm}：${results[curGrab].length}個 取得`;
-  if (phase === 'cook') return `${nm}の調理：<wbr>食材をタップして<wbr>調理法を選ぶ<wbr>（★が主役）`;
+  if (phase === 'cook') return `${nm}の調理`;
   return 'コース完成';
 }
 function updateStatus(){ const el = document.getElementById('status'); if (el) el.innerHTML = statusText(); }
@@ -2341,20 +2514,20 @@ const AXIS_WORD = {harm:'味のまとまり', fit:'コースとの合い方', ge
 const guestFocus = g => Object.entries(g.w).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => AXIS_WORD[k]).join('・');
 function renderRound(){
   document.getElementById('round').innerHTML =
-    `<div class="rdi"><small>本日のお題</small><b>${genre.name}</b></div>` +
+    `<div class="rdi"><small>お題</small><b>${genre.name}</b></div>` +
     `<div class="rdi"><small>季節</small><b>${ICON.seasonImg(season)}${season.name}</b></div>` +
     `<button class="gmini" id="guestMini" aria-label="本日のお客さま"><small>お客さま</small><span>${guests.map(g => ICON.faceImg(g, 1, 'pxface sm')).join('')}</span></button>`;
-  document.getElementById('guestBox').innerHTML = `<div class="gb-h">本日のお客さま</div><div class="guests">${guests.map(guestCard).join('')}</div>`;
   resize();
 }
 // 営業の始めに「本日のお客さま」を紹介する
 function showGuestIntro(auto = false){
   openServe(`<div class="sv intro">
-    <div class="res-head"><div class="rh-t">本日のお客さま</div><div class="rh-s">お題：${genre.name}・${ICON.seasonImg(season)}${season.name}</div></div>
-    <div class="intro-list">${guests.map(g => { const [pre, noun] = GUEST_LABEL[g.name] || ['', g.name];
-      return `<div class="ig">${ICON.faceImg(g, 1, 'pxface big')}<div><div class="ig-n"><small>${pre}</small>${noun}</div><div class="ig-t">${GUEST_TAG_WRAP[g.name] || g.tag}</div>
-        <div class="ig-f">重視すること：<b>${guestFocus(g)}</b></div></div></div>`; }).join('')}</div>
-    <div class="intro-go"><div class="intro-bar"><i></i></div><span>${auto ? 'まもなく開店…（タップで厨房へ）' : 'タップで閉じる'}</span></div>
+    <div class="ledger">
+      <div class="lg-h"><b>本日のご予約</b><span>${genre.name}・${ICON.seasonImg(season)}${season.name}</span></div>
+      ${guests.map(g => { const [pre, noun] = GUEST_LABEL[g.name] || ['', g.name];
+        return `<div class="lg-row">${ICON.faceImg(g, 1, 'pxface big')}<div><div class="lg-n"><small>${pre}</small>${noun} さま</div><div class="lg-like">${guestFocus(g)}</div></div></div>`; }).join('')}
+    </div>
+    <div class="intro-go"><div class="intro-bar"><i></i></div><span>${auto ? 'タップで厨房へ' : 'タップで閉じる'}</span></div>
   </div>`);
   serveEl.querySelector('.intro').onclick = () => { clearTimeout(introTimer); closeServe(); };
 }
@@ -2368,21 +2541,40 @@ function startGuestIntro(){
 const INTRO_MS = 5200;
 window.__introStart = startGuestIntro;
 function newRound(){ genre = GENRES[Math.floor(Math.random()*GENRES.length)]; season = SEASONS[Math.floor(Math.random()*SEASONS.length)]; pickGuests(); renderRound(); showGuestIntro(true); }
-document.getElementById('toTitle').onclick = () => { if (window.__closeShop) window.__closeShop(); else reset(); };
+// ≡：お客さま・店を閉める（確認はゲーム内の板で）
+const boardEl = document.getElementById('board');
+function openBoard(html){ boardEl.innerHTML = `<div class="bd">${html}</div>`; boardEl.hidden = false; }
+function closeBoard(){ boardEl.hidden = true; boardEl.innerHTML = ''; }
+document.getElementById('menuBtn').onclick = () => openBoard(
+  `<button class="btn ghost" data-bd="guests">本日のお客さま</button><button class="btn ghost" data-bd="close">店を閉める</button><button class="bd-x" data-bd="back">戻る</button>`);
+boardEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-bd]');
+  if (!t){ if (e.target === boardEl) closeBoard(); return; }
+  const k = t.dataset.bd;
+  if (k === 'back') closeBoard();
+  else if (k === 'guests'){ closeBoard(); showGuestIntro(false); }
+  else if (k === 'close') openBoard(`<p class="bd-q">店を閉めて<wbr>タイトルへ戻る？</p><p class="bd-s">今日の料理は<wbr>残りません</p>` +
+    `<button class="btn" data-bd="shut">閉める</button><button class="bd-x" data-bd="back">続ける</button>`);
+  else if (k === 'shut'){ closeBoard(); if (window.__closeShop) window.__closeShop(); else reset(); }
+});
+// 2：長押しの案内は、まだ一度も食材を出していないときだけ
+const holdNote = document.getElementById('holdNote');
+let holdSeen = false; try { holdSeen = localStorage.getItem('gm_hold_seen') === '1'; } catch(_) {}
+holdNote.hidden = holdSeen;
 document.getElementById('round').addEventListener('click', e => { if (e.target.closest('#guestMini')) showGuestIntro(false); });
 
-// この皿で作れる定番料理：成立中なら表示、調理法が足りなければワンタップで合わせるボタン
+// この皿で作れる定番料理：材料がそろっている定番を札で並べ、押した1つをこの皿の料理にする
 function recipeHelpHTML(items){
   const cur = findCombo(items);
   const list = COMBOS.map((c, i) => ({c, i, u: matchByNames(c, items)})).filter(x => x.u);
   if (!list.length) return '';
-  // 調理法の条件があるものはワンタップで合わせられる。条件のないものは、優先される定番があるときだけ「材料もそろっている」と表示
-  return `<div class="rhelp">` + list.slice(0, 4).map(({c, i}) => {
-    const link = `<button class="rlink" data-rlink="${i}">レシピを見る ›</button>`;
-    if (cur && cur.c === c) return `<div class="rrow"><div class="rok">✓ 定番「${comboTitle(c)}」になります</div>${link}</div>`;
-    const need = c.m ? Object.entries(c.m).filter(([n]) => items.some(p => ing(p)[1] === n)) : [];
-    if (need.length) return `<div class="rrow"><button class="rbtn" data-combo="${i}">「${comboTitle(c)}」に<wbr>する<wbr>（${need.map(([n, ms]) => `${n}を${actionOf(ms[0])}`).join('、')}）</button>${link}</div>`;
-    return `<div class="rrow"><div class="rsub">「${comboTitle(c)}」の<wbr>材料もそろっています<wbr>（より材料の多い<wbr>定番が優先）</div>${link}</div>`;
+  return `<div class="rhelp"><div class="rh-h">定番にする</div>` + list.map(({c, i}) => {
+    const on = cur && cur.c === c;
+    const need = !on && c.m ? Object.entries(c.m).filter(([n, ms]) => items.some(p => ing(p)[1] === n && !ms.includes(p.method))) : [];
+    return `<div class="rpick${on ? ' on' : ''}"><button class="rp-b" data-combo="${i}"${on ? ' aria-pressed="true"' : ''}>` +
+      `<span class="rp-n">${comboTitle(c)}</span>` +
+      (need.length ? `<span class="rp-m">${need.map(([n, ms]) => `${n}を${actionOf(ms[0])}`).join('、')}</span>` : '') +
+      `</button><button class="rp-l" data-rlink="${i}" aria-label="レシピを見る">${ICON.bookImg()}</button></div>`;
   }).join('') + `</div>`;
 }
 // 調理法を選ぶ欄（食材をタップすると開く）
@@ -2417,8 +2609,9 @@ panel.addEventListener('click', e => {
   if (rlk){ const c = COMBOS[+rlk.dataset.rlink]; openRecipes({tab: c.g, focus: c.n}); return; }
   const rb = t.closest('[data-combo]');
   if (rb && phase === 'cook'){
-    const c = COMBOS[+rb.dataset.combo], items = slotItems(curSlot), u = matchByNames(c, items);
-    if (u && c.m) u.forEach(p => { const ms = c.m[ing(p)[1]]; if (ms) p.method = ms[0]; });
+    const ci = +rb.dataset.combo, c = COMBOS[ci], items = slotItems(curSlot), u = matchByNames(c, items);
+    if (u && c.m) u.forEach(p => { const ms = c.m[ing(p)[1]]; if (ms && !ms.includes(p.method)) p.method = ms[0]; });
+    comboPick[curSlot] = ci;
     // ほかの定番が優先されてしまう場合は、その材料の調理法を外す必要はない（成立数が多い方が優先）
     editId = -1; renderPanel(); return;
   }
@@ -2441,7 +2634,7 @@ function startCook(){
 }
 
 function reset(){
-  curSlot = 0; curGrab = -1; results = SLOTS.map(() => []); gateOpen = false;
+  curSlot = 0; curGrab = -1; results = SLOTS.map(() => []); gateOpen = false; comboPick = {};
   phase = 'spin'; theta = 0; omega = 0; lastGi = -1; emptyTry = false;
   newRound(); buildPool(); updateRecipeMarks(); updateHold(); renderPanel();
   window.scrollTo({top:0, behavior:'smooth'});
@@ -2493,7 +2686,7 @@ function recipeCard(c, i, mm){
   const alt = a => `<span class="alt${mm && mm.hasAlt.has(a) ? ' has' : ''}"><img src="${PX.spriteURL(a)}" alt="">${a}` +
     (c.m && c.m[a] ? `<span class="mm">${c.m[a].map(m => actionOf(m, c.g)).join('・')}</span>` : '') + `</span>`;
   return `<div class="rc${isF ? ' found' : ''}${focus ? ' focus' : ''}" data-rcn="${esc(c.n)}">
-    <div class="rc-n"><span>${c.n.replace(/・/g, '・' + ZW)}</span><span class="rc-tags">${rb.tab === 'all' ? `<span class="rc-g">${GENRE_SHORT[c.g]}</span>` : ''}${isF ? '<span class="ok">✓ 作った</span>' : ''}</span></div>
+    <div class="rc-n"><span>${c.n.replace(/・/g, '・' + ZW)}</span><span class="rc-tags">${rb.tab === 'all' ? `<span class="rc-g">${GENRE_SHORT[c.g]}</span>` : ''}${isF ? '<span class="ok">済</span>' : ''}</span></div>
     <div class="rc-r">${c.req.map(alts => `<span class="rq">${alts.map(alt).join('<span class="plus">／</span>')}</span>`).join('<span class="plus">＋</span>')}</div></div>`;
 }
 
@@ -2525,30 +2718,25 @@ function renderRecipeList(){
     html = list.map(x => recipeCard(x.c, x.i)).join('');
   }
   const scope = COMBOS.filter(c => rb.tab === 'all' || c.g === rb.tab), got = scope.filter(c => found.has(c.n)).length;
-  document.getElementById('rbCount').textContent = `${list.length}件　｜　作った料理 ${got} / ${scope.length}`;
+  document.getElementById('rbCount').textContent = `作った ${got} / ${scope.length}`;
   document.getElementById('rbList').innerHTML = html || `<div class="rb-empty">${rb.mine ? 'この皿の食材で作れる定番はありません' : '見つかりませんでした'}</div>`;
 }
+const SORT_JP = {group:'分類ごと', name:'名前順', found:'作った順', few:'材料が少ない順'}, SORTS = Object.keys(SORT_JP);
 function renderRecipes(){
   const canMine = phase === 'cook' && slotItems(curSlot).length > 0;
   if (!canMine) rb.mine = false;
   const tabs = [['all', 'すべて'], ...Object.entries(GENRE_JP).map(([k, v]) => [k, v.replace('・洋食', '')])];
   recEl.innerHTML = `<div class="rb">
     <div class="rb-head">
-      <div class="rb-top"><h2>${ICON.bookImg()} レシピ帳</h2><button class="rb-close" id="rbClose">閉じる</button></div>
+      <div class="rb-top"><h2>${ICON.bookImg()} レシピ帳</h2><span class="rb-count" id="rbCount"></span><button class="rb-close" id="rbClose">閉じる</button></div>
       <div class="rb-search"><input id="rbQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="料理名・食材名でさがす" value="${esc(rb.q)}">${rb.q ? '<button id="rbClear" aria-label="消す">×</button>' : ''}</div>
       <div class="rb-tabs">${tabs.map(([k, v]) => `<button class="rb-tab${k === rb.tab ? ' on' : ''}" data-tab="${k}">${v}</button>`).join('')}</div>
       <div class="rb-opts">
-        ${canMine ? `<button class="rb-mine${rb.mine ? ' on' : ''}" id="rbMine">${rb.mine ? '✓ ' : ''}この皿の食材で作れる</button>` : ''}
-        <select id="rbSort"${rb.mine ? ' disabled' : ''}>
-          <option value="group"${rb.sort === 'group' ? ' selected' : ''}>分類ごと</option>
-          <option value="name"${rb.sort === 'name' ? ' selected' : ''}>名前順</option>
-          <option value="found"${rb.sort === 'found' ? ' selected' : ''}>作った料理を先に</option>
-          <option value="few"${rb.sort === 'few' ? ' selected' : ''}>材料が少ない順</option>
-        </select>
+        ${canMine ? `<button class="rb-mine${rb.mine ? ' on' : ''}" id="rbMine">この皿の食材で作れる</button>` : ''}
+        <button class="rb-sort" id="rbSort"${rb.mine ? ' disabled' : ''}>並び：${SORT_JP[rb.sort]}</button>
       </div>
-      <div class="rb-count" id="rbCount"></div>
     </div>
-    <div class="rb-note">皿の中で材料がそろうと、その料理になります。「／」はどれか1つ、赤い字は調理法の条件です。</div>
+    <div class="rb-note">「／」はどれか1つ。赤い字は調理法。</div>
     <div id="rbList"></div>
   </div>`;
   renderRecipeList();
@@ -2566,6 +2754,7 @@ recEl.addEventListener('click', e => {
   if (t.id === 'rbClose'){ recEl.style.display = 'none'; return; }
   if (t.id === 'rbClear'){ rb.q = ''; renderRecipes(); document.getElementById('rbQ').focus(); return; }
   if (t.id === 'rbMine'){ rb.mine = !rb.mine; renderRecipes(); return; }
+  if (t.id === 'rbSort'){ rb.sort = SORTS[(SORTS.indexOf(rb.sort) + 1) % SORTS.length]; t.textContent = '並び：' + SORT_JP[rb.sort]; renderRecipeList(); return; }
   const tb = t.closest('[data-tab]'); if (tb){ rb.tab = tb.dataset.tab; renderRecipes(); }
 });
 recEl.addEventListener('input', e => {
@@ -2574,7 +2763,6 @@ recEl.addEventListener('input', e => {
     if (has && !btn){ e.target.insertAdjacentHTML('afterend', '<button id="rbClear" aria-label="消す">×</button>'); }
     if (!has && btn) btn.remove(); }
 });
-recEl.addEventListener('change', e => { if (e.target.id === 'rbSort'){ rb.sort = e.target.value; renderRecipeList(); } });
 
 // ---------- 提供パート：1皿ずつ運ぶ ----------
 const moodOf = s => s >= 70 ? 0 : s >= 50 ? 1 : s >= 35 ? 2 : 3;
@@ -2725,31 +2913,25 @@ function starsHTML(sc, k){
     `<span style="width:${st/5*100}%;background-image:url(${starImg(k, true)});background-size:${w}px ${h}px"></span></span>`;
 }
 const GOOD_NOTE = /定番|らしい調理|取り合わせ|素材を活かした|が良い|引き立てる|締める/;
-// グラフの色は項目ごとに固定（点の高低では変えない）
-const BAR_COLOR = {'完成度':'#b5452f', '適合':'#3f6f9e', '量':'#d99a2b', 'らしさ':'#7a4f9a', '旬':'#5e9a4a', 'コースの流れ':'#5a1e2a'};
-function barRow(label, v){
-  const x = Math.round(clamp(v));
-  return `<span>${label}</span><span class="rbar"><i style="width:${x}%;background:${BAR_COLOR[label] || '#7a6a5a'}"></i></span><span class="v">${x}</span>`;
-}
 function showFinal(){
   const R2 = reviewCourse();
   const targets = parts.filter(p => p.target), hit = targets.filter(p => p.out).length;
   openServe(`<div class="sv">
     <div class="res-head"><div class="rh-t">本日の評価</div><div class="rh-s">${genre.name}・${season.name}</div>
-      <div class="res-score">${starsHTML(R2.final, 3)}<b>${toStars(R2.final).toFixed(1)}</b></div></div>
-    <div class="res-h">■ お客さまの声</div>
-    <div class="res-guests">${R2.reviews.map(r => `<div class="rg">${ICON.faceImg(r.g, moodOf(r.score))}<div class="rg-n">${r.g.name}</div><div class="rg-sc">${starsHTML(r.score, 1)}<span>${toStars(r.score).toFixed(1)}</span></div><div class="rg-t">${r.text}</div></div>`).join('')}</div>
-    <div class="res-h">■ 本日のコース</div>
+      <div class="res-score">${starsHTML(R2.final, 3)}</div></div>
+    <div class="res-h">お客さまの声</div>
+    <div class="res-guests">${R2.reviews.map(r => `<div class="rg">${ICON.faceImg(r.g, moodOf(r.score))}<div class="rg-n">${r.g.name}</div><div class="rg-sc">${starsHTML(r.score, 1)}</div><div class="rg-t">${r.text}</div></div>`).join('')}</div>
+    <div class="res-h">本日のコース</div>
     ${SLOTS.map((g, j) => { const d = R2.dishes[j];
       return `<div class="rd"><canvas class="pxplate" id="resPlate${j}" width="52" height="52"></canvas><div>
         <div class="rd-slot"><b>${slotName(j)}</b>${slotGen(j)}</div>
         <div class="rd-name${d ? '' : ' none'}">${d ? R2.names[j] : '未完成'}</div>` +
-        (d ? `<div class="bars">${barRow('完成度', d.harm)}${barRow('適合', d.fit)}${barRow('量', d.portion)}${barRow('らしさ', d.genre)}${barRow('旬', d.season)}</div>` +
+        (d ? `<div class="rd-faces">${R2.reviews.map(r => ICON.faceImg(r.g, moodOf(r.per[j]), 'pxface sm')).join('')}</div>` +
              (d.notes.length ? `<div class="tags">${d.notes.slice(0, 4).map(n => `<span class="${GOOD_NOTE.test(n) ? 'good' : ''}">${n}</span>`).join('')}</div>` : '') : '') +
       `</div></div>`; }).join('')}
-    <div class="res-flow"><div class="bars">${barRow('コースの流れ', R2.flow)}</div>${targets.length ? `<div class="tg">狙った食材：${targets.length}個中 ${hit}個 取得</div>` : ''}</div>
+    <div class="res-flow"><b>${R2.flow >= 70 ? 'よどみのない流れのコース' : R2.flow >= 45 ? '流れはまずまずのコース' : '流れがちぐはぐなコース'}</b>${targets.length ? `<div class="tg">狙った食材は ${targets.length}個中 ${hit}個 出せた</div>` : ''}</div>
     <button class="btn" id="svnext">次の営業へ</button>
-    <button class="btn ghost" id="svclose" style="margin-top:14px">閉店する（タイトルへ）</button>
+    <button class="btn ghost" id="svclose" style="margin-top:14px">店を閉める</button>
   </div>`);
   SLOTS.forEach((g, j) => { const cv = document.getElementById('resPlate' + j); if (cv) drawPlateArt(cv, slotItems(j), j); });
   document.getElementById('svnext').onclick = () => { closeServe(); reset(); startGuestIntro(); };   // 次の営業：紹介を出して自動で厨房へ
@@ -2969,6 +3151,21 @@ const DOORS = (() => {
   document.getElementById('startBtn').onclick = () => DOORS.open(() => { title.classList.add('hide'); window.scrollTo(0, 0); if (window.__introStart) window.__introStart(); });
   window.__closeShop = () => DOORS.close(() => { if (window.__gameReset) window.__gameReset(); title.classList.remove('hide'); title.scrollTop = 0; });
   document.getElementById('titleRecipe').onclick = () => document.getElementById('recipeBtn').click();
+})();
+</script>
+<script>
+// 広い画面：卓の左右に、食材を並べた棚を置く（絵はゲームの食材のドット絵）
+(() => {
+  const L = [['トマト','にんじん','レモン'],['卵','じゃがいも','きのこ'],['ぶどう','えび','キャベツ']];
+  const R = [['にんにく','パイナップル','かぶ'],['ブロッコリー','白身魚','ライム'],['牛肉','玉ねぎ','レタス']];
+  const build = (rows, side) => {
+    const el = document.createElement('div'); el.className = 'pantry ' + side; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = rows.map((r, i) => `<div class="shelf" style="top:${22 + i*30}%">` +
+      r.map((n, j) => { let u = ''; try { u = PX.spriteURL(n); } catch(_) {} return u ? `<img src="${u}" alt="" style="left:${8 + j*32 + (i%2)*6}%">` : ''; }).join('') + `</div>`).join('');
+    return el;
+  };
+  const title = document.getElementById('title');
+  for (const host of [document.body, title]){ host.prepend(build(R, 'r')); host.prepend(build(L, 'l')); }
 })();
 </script>
 <script>

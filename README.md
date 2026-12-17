@@ -34,10 +34,10 @@
 | `index.html` | ゲーム本体（データ・ドット絵・処理・スタイルをすべて含む） |
 | `manifest.webmanifest` | ホーム画面に追加するための設定 |
 | `sw.js` | オフラインで遊ぶためのサービスワーカー |
-| `icon-192.png` / `icon-512.png` | アプリのアイコン |
-| `icon-maskable-192.png` / `icon-maskable-512.png` | Android の丸型などで切り抜かれる用のアイコン |
-| `apple-touch-icon.png` | iPhone のホーム画面用アイコン |
-| `favicon-32.png` / `favicon-64.png` | ブラウザのタブ用アイコン |
+| `icons/icon-192.png` / `icons/icon-512.png` | アプリのアイコン |
+| `icons/icon-maskable-192.png` / `icons/icon-maskable-512.png` | Android の丸型などで切り抜かれる用のアイコン |
+| `icons/apple-touch-icon.png` | iPhone のホーム画面用アイコン |
+| `icons/favicon-32.png` / `icons/favicon-64.png` | ブラウザのタブ用アイコン |
 
 ビルドや外部ライブラリは不要です。すべてのファイルを同じ階層に置き、静的に配信するだけで動きます。
 
